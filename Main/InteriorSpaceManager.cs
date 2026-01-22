@@ -629,7 +629,7 @@ namespace CoolHome
                 WarmingWalls? ww = CoolHome.spaceManager.GetSpaceAssociatedWithGearItem(__instance.m_GearItem);
                 if (ww is null) return;
 
-                ww.Heat(400);
+                ww.Heat(1200);
             }
         }
 
