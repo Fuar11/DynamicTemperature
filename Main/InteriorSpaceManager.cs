@@ -1,11 +1,12 @@
 ﻿using CoolHome.Utilities;
-using Il2Cpp;
-using MelonLoader;
 using HarmonyLib;
+using Il2Cpp;
+using Il2CppEasyRoads3Dv3;
+using Il2CppTLD.Gear;
+using Il2CppTLD.Placement;
+using MelonLoader;
 using System.Collections;
 using UnityEngine;
-using Il2CppTLD.Placement;
-using Il2CppTLD.Gear;
 
 namespace CoolHome
 {
@@ -287,8 +288,34 @@ namespace CoolHome
 
         public string GetIndoorSpaceName(IndoorSpaceTrigger ist)
         {
+            GameObject go = ist.gameObject;
+
+            List<GameObject> parents = GetAllParentObjects(go);
+
+            if(parents.Any(obj => obj.name.ToLowerInvariant().Contains("cave")))
+            {
+                return "SmallCave";
+            }
+
             ObjectGuid id = ist.GetComponent<ObjectGuid>();
             return id.PDID;
+        }
+
+        private List<GameObject> GetAllParentObjects(GameObject child)
+        {
+            List<GameObject> parents = new List<GameObject>();
+            Transform currentTransform = child.transform;
+
+            // Loop until the current transform has no parent
+            while (currentTransform.parent != null)
+            {
+                // Move up one level in the hierarchy
+                currentTransform = currentTransform.parent;
+                // Add the parent GameObject to the list
+                parents.Add(currentTransform.gameObject);
+            }
+
+            return parents;
         }
 
         public string GetCarSpaceName(VehicleDoor door)
@@ -301,6 +328,7 @@ namespace CoolHome
         {
             string name = GetIndoorSpaceName(ist);
             CurrentSpace = name;
+            if (CurrentSpace == "SmallCave") CurrentSpaceMeta = "SmallCave";
             Melon<CoolHome>.Logger.Msg("Entering space named " + name);
         }
 

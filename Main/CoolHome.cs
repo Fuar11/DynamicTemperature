@@ -20,12 +20,14 @@ namespace CoolHome
 
         public static readonly string MODS_FOLDER_PATH = Path.Combine(MelonEnvironment.ModsDirectory, "CoolHome");
         public static Dictionary<GameObject, string> fires = new Dictionary<GameObject, string>();
+        public static Dictionary<string, string> indoorSpaces = new Dictionary<string, string>();
         internal static SaveManager saveManager = new SaveManager();
         internal static Settings settings = new Settings();
 
         public override void OnInitializeMelon()
 		{
             settings.AddToModSettings("CoolHome");
+            IndoorSpaces.LoadIndoorSpaces();
 			MelonLogger.Msg("CoolHome loaded!");
         }
 
@@ -71,6 +73,12 @@ namespace CoolHome
 
         public static InteriorSpaceConfig LoadSceneConfig(string spaceName)
         {
+
+            if (spaceName.ToLowerInvariant().Contains("-"))
+            {
+                spaceName = IndoorSpaces.FindIndoorSpaceByGUID(spaceName);
+            }
+
             string spaceFile = "scene_" + spaceName + ".json";
             InteriorSpaceConfig data;
 
