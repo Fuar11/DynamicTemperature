@@ -1,0 +1,9 @@
+{
+  "Name": "WhalingMine",
+  "MaterialTag": "GRANITE",
+  "SizeTag": "LARGE",
+  "WindowSquare": 0,
+  "AirChangesPerHour": 8,
+  "AuroraPower": 150,
+  "AuroraHeaterPower": 20,
+}

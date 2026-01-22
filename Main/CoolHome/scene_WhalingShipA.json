@@ -1,0 +1,9 @@
+{
+  "Name": "WhalingShipA",
+  "MaterialTag": "STEEL",
+  "SizeTag": "LARGE",
+  "WindowSquare": 2,
+  "AirChangesPerHour": 5,
+  "AuroraPower": 500,
+  "AuroraHeaterPower": 350,
+}
