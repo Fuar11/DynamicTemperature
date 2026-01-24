@@ -1,0 +1,9 @@
+{
+	"Name": "BlackrockTunnelsASurvival",
+	"MaterialTag": "BRICK",
+	"SizeTag": "HUGE",
+	"WindowSquare": 0,
+	"DeltaTemperature": 2,
+	"AuroraPower": 150,
+	"AuroraHeaterPower": 400,
+}

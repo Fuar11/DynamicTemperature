@@ -3,6 +3,6 @@
   "MaterialTag": "WOOD",
   "SizeTag": "MEDIUM",
   "WindowSquare": 6.8,
-  "AuroraPower": 250,
-  "AuroraHeaterPower": 250
+  "AuroraPower": 840,
+  "AuroraHeaterPower": 400
 }
