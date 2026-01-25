@@ -1,6 +1,6 @@
 {
   "profiles": {
-    "CoolHome": {
+    "DynamicTemperature": {
       "commandName": "Project",
       "hotReloadEnabled": false
     }

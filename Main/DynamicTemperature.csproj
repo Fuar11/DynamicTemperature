@@ -1,0 +1,202 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+    <!--This is an xml comment. Comments have no impact on compiling.-->
+
+    <PropertyGroup>
+        <!--This needs to be changed for the mod to compile.-->
+        <TheLongDarkPath>C:\Program Files (x86)\Steam\steamapps\common\TheLongDark</TheLongDarkPath>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <TargetFramework>net6.0</TargetFramework>
+        <LangVersion>Latest</LangVersion>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+        <DebugType>none</DebugType>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <MelonLoaderPath>$(TheLongDarkPath)/MelonLoader/net6</MelonLoaderPath>
+        <ManagedPath>$(TheLongDarkPath)/MelonLoader/Managed</ManagedPath>
+        <Il2CppPath>$(TheLongDarkPath)/MelonLoader/Il2CppAssemblies</Il2CppPath>
+        <ModsPath>$(TheLongDarkPath)/Mods</ModsPath>
+        <AssemblySearchPaths>$(AssemblySearchPaths);$(MelonLoaderPath);$(ManagedPath);$(Il2CppPath);$(ModsPath);</AssemblySearchPaths>
+        <RunAnalyzersDuringBuild>false</RunAnalyzersDuringBuild>
+        <RunAnalyzersDuringLiveAnalysis>false</RunAnalyzersDuringLiveAnalysis>
+        <OutputType>Library</OutputType>
+        <ProduceReferenceAssembly>True</ProduceReferenceAssembly>
+    </PropertyGroup>
+
+    <!--This tells the compiler to not include referenced assemblies in the output folder.-->
+    <ItemDefinitionGroup>
+        <Reference>
+            <Private>False</Private>
+        </Reference>
+    </ItemDefinitionGroup>
+    <ItemGroup>
+      <None Remove="Scenes\scene_89e3f5aa-fbdf-4805-8a6f-d4bc58b0e53c.json" />
+      <None Remove="Scenes\scene_CampOffice.json" />
+      <None Remove="Scenes\scene_DamCaveTransitionZone.json" />
+    </ItemGroup>
+    <ItemGroup>
+      <Content Include="DynamicTemperature.json">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="Scenes\scene_89e3f5aa-fbdf-4805-8a6f-d4bc58b0e53c.json" />
+      <Content Include="Scenes\scene_AbandonedLookout.json" />
+      <Content Include="Scenes\scene_AFHangar.json" />
+      <Content Include="Scenes\scene_AshCabinD.json" />
+      <Content Include="Scenes\scene_AshCabinF.json" />
+      <Content Include="Scenes\scene_AshCaveB.json" />
+      <Content Include="Scenes\scene_AshMine.json" />
+      <Content Include="Scenes\scene_AshWoodCabinA.json" />
+      <Content Include="Scenes\scene_AvalancheCabin.json" />
+      <Content Include="Scenes\scene_BankA.json" />
+      <Content Include="Scenes\scene_BarnHouseA.json" />
+      <Content Include="Scenes\scene_BarnHouseB.json" />
+      <Content Include="Scenes\scene_BlackrockAdmin.json" />
+      <Content Include="Scenes\scene_BlackrockBarracks.json" />
+      <Content Include="Scenes\scene_BlackrockGuardhouse.json" />
+      <Content Include="Scenes\scene_BlackrockInfirmiary.json" />
+      <Content Include="Scenes\scene_BlackrockInteriorASurvival.json" />
+      <Content Include="Scenes\scene_BlackrockMineA.json" />
+      <Content Include="Scenes\scene_BlackrockPowerPlantA.json" />
+      <Content Include="Scenes\scene_BlackrockTrailerB.json" />
+      <Content Include="Scenes\scene_BlackrockTunnelsASurvival.json" />
+      <Content Include="Scenes\scene_BlackrockWorkshop.json" />
+      <Content Include="Scenes\scene_BranchLineTunnelMaintenance.json" />
+      <Content Include="Scenes\scene_BricklayersRetreat.json" />
+      <Content Include="Scenes\scene_BunkerA.json" />
+      <Content Include="Scenes\scene_BunkerB.json" />
+      <Content Include="Scenes\scene_BunkerC.json" />
+      <Content Include="Scenes\scene_BunkerXL.json" />
+      <Content Include="Scenes\scene_CampOffice.json" />
+      <Content Include="Scenes\scene_CanneryCafeteria.json" />
+      <Content Include="Scenes\scene_CanneryTrailerA.json" />
+      <Content Include="Scenes\scene_CanneryWarehouse.json" />
+      <Content Include="Scenes\scene_CanneryWorkshopEntry.json" />
+      <Content Include="Scenes\scene_ChurchB.json" />
+      <Content Include="Scenes\scene_ChurchC.json" />
+      <Content Include="Scenes\scene_CoastalHouseA.json" />
+      <Content Include="Scenes\scene_CoastalHouseB.json" />
+      <Content Include="Scenes\scene_CoastalHouseC.json" />
+      <Content Include="Scenes\scene_CoastalHouseD.json" />
+      <Content Include="Scenes\scene_CoastalHouseE.json" />
+      <Content Include="Scenes\scene_CoastalHouseF.json" />
+      <Content Include="Scenes\scene_CoastalHouseH.json" />
+      <Content Include="Scenes\scene_CommunityHallA.json" />
+      <Content Include="Scenes\scene_ControlTower.json" />
+      <Content Include="Scenes\scene_ConvenienceStoreA.json" />
+      <Content Include="Scenes\scene_Dam.json" />
+      <Content Include="Scenes\scene_DamCaveTransitionZone.json" />
+      <Content Include="Scenes\scene_DamTrailerA.json" />
+      <Content Include="Scenes\scene_DamTrailerB.json" />
+      <Content Include="Scenes\scene_DamTransitionZone.json" />
+      <Content Include="Scenes\scene_DriftIslandCabin.json" />
+      <Content Include="Scenes\scene_FarmHouseA.json" />
+      <Content Include="Scenes\scene_FarmHouseABasement.json" />
+      <Content Include="Scenes\scene_FarmHouseB.json" />
+      <Content Include="Scenes\scene_FishingCabinA.json" />
+      <Content Include="Scenes\scene_FishingCabinB.json" />
+      <Content Include="Scenes\scene_FishingCabinC.json" />
+      <Content Include="Scenes\scene_FishingCabinD.json" />
+      <Content Include="Scenes\scene_ForestryLookout.json" />
+      <Content Include="Scenes\scene_GreyMothersHouseA.json" />
+      <Content Include="Scenes\scene_HighwayMineTransitionZone.json" />
+      <Content Include="Scenes\scene_HouseBasementC.json" />
+      <Content Include="Scenes\scene_HouseBasementPV.json" />
+      <Content Include="Scenes\scene_HuntingLodgeA.json" />
+      <Content Include="Scenes\scene_IdleCampCabin.json" />
+      <Content Include="Scenes\scene_IdleCampCafeteria.json" />
+      <Content Include="Scenes\scene_LakeCabinA.json" />
+      <Content Include="Scenes\scene_LakeCabinB.json" />
+      <Content Include="Scenes\scene_LakeCabinC.json" />
+      <Content Include="Scenes\scene_LakeCabinD.json" />
+      <Content Include="Scenes\scene_LakeCabinE.json" />
+      <Content Include="Scenes\scene_LakeCabinF.json" />
+      <Content Include="Scenes\scene_LighthouseA.json" />
+      <Content Include="Scenes\scene_LoneLakeCabinA.json" />
+      <Content Include="Scenes\scene_MaintenanceShedA.json" />
+      <Content Include="Scenes\scene_MaintenanceShedB.json" />
+      <Content Include="Scenes\scene_MaintenanceShedEntry.json" />
+      <Content Include="Scenes\scene_MiltonHouseA.json" />
+      <Content Include="Scenes\scene_MiltonHouseC.json" />
+      <Content Include="Scenes\scene_MiltonHouseD.json" />
+      <Content Include="Scenes\scene_MiltonHouseF1.json" />
+      <Content Include="Scenes\scene_MiltonHouseF2.json" />
+      <Content Include="Scenes\scene_MiltonHouseF3.json" />
+      <Content Include="Scenes\scene_MiltonHouseH1.json" />
+      <Content Include="Scenes\scene_MiltonHouseH2.json" />
+      <Content Include="Scenes\scene_MiltonHouseH3.json" />
+      <Content Include="Scenes\scene_MiltonParkOffice.json" />
+      <Content Include="Scenes\scene_MiltonTrailerB.json" />
+      <Content Include="Scenes\scene_MindfulCabin.json" />
+      <Content Include="Scenes\scene_MineConcentratorBuilding.json" />
+      <Content Include="Scenes\scene_MiningRegionMine.json" />
+      <Content Include="Scenes\scene_MountainCaveA.json" />
+      <Content Include="Scenes\scene_MountainCaveB.json" />
+      <Content Include="Scenes\scene_MountaineersHut.json" />
+      <Content Include="Scenes\scene_MountainPassBuriedCabin.json" />
+      <Content Include="Scenes\scene_MountainPassCabinA.json" />
+      <Content Include="Scenes\scene_PensiveLookout.json" />
+      <Content Include="Scenes\scene_Plane.json" />
+      <Content Include="Scenes\scene_PostOfficeA.json" />
+      <Content Include="Scenes\scene_PrepperCacheA.json" />
+      <Content Include="Scenes\scene_PrepperCacheB.json" />
+      <Content Include="Scenes\scene_PrepperCacheC.json" />
+      <Content Include="Scenes\scene_PrepperCacheD.json" />
+      <Content Include="Scenes\scene_PrepperCacheE.json" />
+      <Content Include="Scenes\scene_PrepperCacheEmpty.json" />
+      <Content Include="Scenes\scene_PrepperCacheEmptyB.json" />
+      <Content Include="Scenes\scene_PrepperCacheEmptyC.json" />
+      <Content Include="Scenes\scene_PrepperCacheF.json" />
+      <Content Include="Scenes\scene_PrepperCacheHank.json" />
+      <Content Include="Scenes\scene_QuonsetGasStation.json" />
+      <Content Include="Scenes\scene_RadarBuilding.json" />
+      <Content Include="Scenes\scene_RadioControlHut.json" />
+      <Content Include="Scenes\scene_RadioControlHutB.json" />
+      <Content Include="Scenes\scene_RadioControlHutC.json" />
+      <Content Include="Scenes\scene_RuralStoreA.json" />
+      <Content Include="Scenes\scene_SafeHouseA.json" />
+      <Content Include="Scenes\scene_SmallCave.json" />
+      <Content Include="Scenes\scene_StoneChurch.json" />
+      <Content Include="Scenes\scene_TrailerA.json" />
+      <Content Include="Scenes\scene_TrailerB.json" />
+      <Content Include="Scenes\scene_TrailerC.json" />
+      <Content Include="Scenes\scene_TrailerD.json" />
+      <Content Include="Scenes\scene_TrailerE.json" />
+      <Content Include="Scenes\scene_Truck.json" />
+      <Content Include="Scenes\scene_VacantDepot.json" />
+      <Content Include="Scenes\scene_WeatherStationQuonset.json" />
+      <Content Include="Scenes\scene_WhalingMine.json" />
+      <Content Include="Scenes\scene_WhalingShipA.json" />
+      <Content Include="Scenes\scene_WhalingWarehouseA.json" />
+      <Content Include="Scenes\scene_WoodCabinA.json" />
+      <Content Include="Scenes\scene_WoodCabinB.json" />
+      <Content Include="Scenes\scene_WoodCabinC.json" />
+    </ItemGroup>
+	
+	<ItemGroup>
+        <Content Include="DynamicTemperature/**">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+    </ItemGroup>
+
+    <!--This is the list of assemblies that the mod references. Most of these are unnecessary for normal mods, but are included here for completeness.-->
+    <ItemGroup>
+		<PackageReference Include="STBlade.Modding.TLD.Il2CppAssemblies.Windows" Version="2.51.0" />
+
+		<Reference Include="ModData">
+			<HintPath>$(TheLongDarkPath)\Mods\ModData.dll</HintPath>
+		</Reference>
+		<Reference Include="ModSettings">
+			<HintPath>$(ModsPath)/ModSettings.dll</HintPath>
+		</Reference>
+		
+    </ItemGroup>
+
+	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
+		<Copy SourceFiles="$(TargetPath)" DestinationFolder="$(TheLongDarkPath)/Mods" />
+	</Target>
+
+</Project>

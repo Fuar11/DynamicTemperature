@@ -1,4 +1,4 @@
-﻿using CoolHome.Utilities;
+﻿using DynamicTemperature.Utilities;
 using HarmonyLib;
 using Il2Cpp;
 using Il2CppEasyRoads3Dv3;
@@ -8,7 +8,7 @@ using MelonLoader;
 using System.Collections;
 using UnityEngine;
 
-namespace CoolHome
+namespace DynamicTemperature
 {
     public class InteriorSpaceManager
     {
@@ -30,7 +30,7 @@ namespace CoolHome
             TrackedSpaces.Clear();
             RegisteredHeaters.Clear();
 
-            SaveManager saveManager = CoolHome.saveManager;
+            SaveManager saveManager = DynamicTemperature.saveManager;
             InteriorSpaceManagerProxy dataToLoad = saveManager.LoadSpaceManager();
 
             CurrentSpace = dataToLoad.CurrentSpace;
@@ -61,7 +61,7 @@ namespace CoolHome
         {
             if (Instance is null) return;
 
-            SaveManager saveManager = CoolHome.saveManager;
+            SaveManager saveManager = DynamicTemperature.saveManager;
             InteriorSpaceManagerProxy dataToSave = new InteriorSpaceManagerProxy();
 
             dataToSave.CurrentSpace = CurrentSpace;
@@ -87,7 +87,7 @@ namespace CoolHome
         {
             static void Postfix()
             {
-                CoolHome.spaceManager.SaveData();
+                DynamicTemperature.spaceManager.SaveData();
             }
         }
 
@@ -329,7 +329,7 @@ namespace CoolHome
             string name = GetIndoorSpaceName(ist);
             CurrentSpace = name;
             if (CurrentSpace == "SmallCave") CurrentSpaceMeta = "SmallCave";
-            Melon<CoolHome>.Logger.Msg("Entering space named " + name);
+            Melon<DynamicTemperature>.Logger.Msg("Entering space named " + name);
         }
 
         [HarmonyPatch(typeof(IndoorSpaceTrigger), nameof(IndoorSpaceTrigger.OnTriggerEnter))]
@@ -338,7 +338,7 @@ namespace CoolHome
             static void Postfix(IndoorSpaceTrigger __instance)
             {
                 __instance.m_UseOutdoorTemperature = false;
-                CoolHome.spaceManager.EnterIndoorSpace(__instance);
+                DynamicTemperature.spaceManager.EnterIndoorSpace(__instance);
             }
         }
 
@@ -354,7 +354,7 @@ namespace CoolHome
         {
             static void Postfix(IndoorSpaceTrigger __instance)
             {
-                CoolHome.spaceManager.Leave();
+                DynamicTemperature.spaceManager.Leave();
             }
         }
 
@@ -365,13 +365,13 @@ namespace CoolHome
             GameObject go = new GameObject();
             go.name = CurrentSpace;
             WarmingWalls ww = go.AddComponent<WarmingWalls>();
-            if (Instance is null) CoolHome.spaceManager.Init();
+            if (Instance is null) DynamicTemperature.spaceManager.Init();
             if (Instance is not null) go.transform.parent = Instance.transform;
 
             CurrentWalls = ww;
             CurrentWalls.Name = CurrentSpace;
             TrackedSpaces[CurrentSpace] = go;
-            ww.Profile = CoolHome.LoadSceneConfig(CurrentSpaceMeta is not null ? CurrentSpaceMeta : CurrentSpace);
+            ww.Profile = DynamicTemperature.LoadSceneConfig(CurrentSpaceMeta is not null ? CurrentSpaceMeta : CurrentSpace);
             ww.OnCreate();
 
             return ww;
@@ -434,7 +434,7 @@ namespace CoolHome
         {
             static void Postfix(Fire __instance)
             {
-                CoolHome.spaceManager.RegisterFire(__instance);
+                DynamicTemperature.spaceManager.RegisterFire(__instance);
             }
         }
 
@@ -444,7 +444,7 @@ namespace CoolHome
             static void Postfix(Fire __instance)
             {
                 string id = GetFireId(__instance.gameObject);
-                CoolHome.spaceManager.UnregisterHeater(id);
+                DynamicTemperature.spaceManager.UnregisterHeater(id);
             }
         }
 
@@ -452,19 +452,19 @@ namespace CoolHome
         {
             if (gi.m_FlareItem is not null && gi.m_FlareItem.IsBurning())
             {
-                CoolHome.spaceManager.RegisterGearItemHeater(gi);
+                DynamicTemperature.spaceManager.RegisterGearItemHeater(gi);
                 return;
             }
 
             if (gi.m_TorchItem is not null && gi.m_TorchItem.IsBurning())
             {
-                CoolHome.spaceManager.RegisterGearItemHeater(gi);
+                DynamicTemperature.spaceManager.RegisterGearItemHeater(gi);
                 return;
             }
 
             if (gi.m_KeroseneLampItem is not null && gi.m_KeroseneLampItem.IsOn())
             {
-                CoolHome.spaceManager.RegisterGearItemHeater(gi);
+                DynamicTemperature.spaceManager.RegisterGearItemHeater(gi);
             }
         }
 
@@ -493,7 +493,7 @@ namespace CoolHome
             static void Postfix(FlareItem __instance)
             {
                 string id = InteriorSpaceManager.GetGearItemId(__instance.m_GearItem);
-                CoolHome.spaceManager.UnregisterHeater(id);
+                DynamicTemperature.spaceManager.UnregisterHeater(id);
             }
         }
 
@@ -503,7 +503,7 @@ namespace CoolHome
             static void Postfix(TorchItem __instance)
             {
                 string id = InteriorSpaceManager.GetGearItemId((__instance.m_GearItem));
-                CoolHome.spaceManager.UnregisterHeater(id);
+                DynamicTemperature.spaceManager.UnregisterHeater(id);
             }
         }
 
@@ -514,7 +514,7 @@ namespace CoolHome
         {
             static void Postfix(GameObject objectToPlace)
             {
-                CoolHome.spaceManager.ObjectToPlace = objectToPlace;
+                DynamicTemperature.spaceManager.ObjectToPlace = objectToPlace;
             }
         }
 
@@ -523,7 +523,7 @@ namespace CoolHome
         {
             static void Postfix()
             {
-                if (CoolHome.spaceManager.ObjectToPlace is not null) CoolHome.spaceManager.ObjectToPlace = null;
+                if (DynamicTemperature.spaceManager.ObjectToPlace is not null) DynamicTemperature.spaceManager.ObjectToPlace = null;
             }
         }
 
@@ -532,9 +532,9 @@ namespace CoolHome
         {
             static void Postfix()
             {
-                if (CoolHome.spaceManager.ObjectToPlace is not null)
+                if (DynamicTemperature.spaceManager.ObjectToPlace is not null)
                 {
-                    GearItem? gi = CoolHome.spaceManager.ObjectToPlace.GetComponent<GearItem>();
+                    GearItem? gi = DynamicTemperature.spaceManager.ObjectToPlace.GetComponent<GearItem>();
                     if (gi is null) return;
                     InteriorSpaceManager.TryRegisterGearItem(gi);
                 }
@@ -548,7 +548,7 @@ namespace CoolHome
             {
                 if (item.m_FlareItem is null && item.m_TorchItem is null && item.m_KeroseneLampItem is null) return;
                 string id = InteriorSpaceManager.GetGearItemId(item);
-                CoolHome.spaceManager.UnregisterHeater(id);
+                DynamicTemperature.spaceManager.UnregisterHeater(id);
             }
         }
 
@@ -575,10 +575,10 @@ namespace CoolHome
                 if (fire is null) return;
                 if (__instance.m_TempIncrease < 1) return;
 
-                WarmingWalls? ww = CoolHome.spaceManager.GetSpaceAssociatedWithFire(__instance.gameObject);
+                WarmingWalls? ww = DynamicTemperature.spaceManager.GetSpaceAssociatedWithFire(__instance.gameObject);
                 if (ww is null) return;
 
-                if (CoolHome.settings.UseTemperatureBasedFires)
+                if (DynamicTemperature.settings.UseTemperatureBasedFires)
                 {
                     float power = HeatSourceControl.FIRE_TEMP_POWER_PER_C * __instance.m_TempIncrease;
                     ww.Heat(power);
@@ -598,7 +598,7 @@ namespace CoolHome
             {
                 if (!__instance.IsBurning()) return;
 
-                WarmingWalls? ww = CoolHome.spaceManager.GetSpaceAssociatedWithGearItem(__instance.m_GearItem);
+                WarmingWalls? ww = DynamicTemperature.spaceManager.GetSpaceAssociatedWithGearItem(__instance.m_GearItem);
                 if (ww is null) return;
 
                 ww.Heat(1000);
@@ -612,7 +612,7 @@ namespace CoolHome
             {
                 if (!__instance.IsBurning()) return;
 
-                WarmingWalls? ww = CoolHome.spaceManager.GetSpaceAssociatedWithGearItem(__instance.m_GearItem);
+                WarmingWalls? ww = DynamicTemperature.spaceManager.GetSpaceAssociatedWithGearItem(__instance.m_GearItem);
                 if (ww is null) return;
 
                 ww.Heat(800);
@@ -626,7 +626,7 @@ namespace CoolHome
             {
                 if (!__instance.IsOn()) return;
 
-                WarmingWalls? ww = CoolHome.spaceManager.GetSpaceAssociatedWithGearItem(__instance.m_GearItem);
+                WarmingWalls? ww = DynamicTemperature.spaceManager.GetSpaceAssociatedWithGearItem(__instance.m_GearItem);
                 if (ww is null) return;
 
                 ww.Heat(1200);
@@ -639,11 +639,11 @@ namespace CoolHome
             static void Postfix(PlayerInVehicle __instance)
             {
                 VehicleDoor door = __instance.m_VehicleDoorUsed;
-                string name = CoolHome.spaceManager.GetCarSpaceName(door);
-                CoolHome.spaceManager.CurrentSpace = name;
+                string name = DynamicTemperature.spaceManager.GetCarSpaceName(door);
+                DynamicTemperature.spaceManager.CurrentSpace = name;
                 string parentName = door.transform.parent.gameObject.name.ToLowerInvariant();
-                if (parentName.Contains("plane")) CoolHome.spaceManager.CurrentSpaceMeta = "Plane";
-                else CoolHome.spaceManager.CurrentSpaceMeta = "Truck";
+                if (parentName.Contains("plane")) DynamicTemperature.spaceManager.CurrentSpaceMeta = "Plane";
+                else DynamicTemperature.spaceManager.CurrentSpaceMeta = "Truck";
             }
         }
 
@@ -652,7 +652,7 @@ namespace CoolHome
         {
             static void Postfix()
             {
-                CoolHome.spaceManager.Leave();
+                DynamicTemperature.spaceManager.Leave();
             }
         }
     }

@@ -2,7 +2,7 @@
 using HarmonyLib;
 using UnityEngine;
 
-namespace CoolHome
+namespace DynamicTemperature
 {
     internal class Patches
     {
@@ -11,9 +11,9 @@ namespace CoolHome
         {
             static void Postfix(Weather __instance)
             {
-                WarmingWalls? ww = CoolHome.spaceManager.GetCurrentSpace();
+                WarmingWalls? ww = DynamicTemperature.spaceManager.GetCurrentSpace();
                 float deltaTemperature = ww is null ? 0 : ww.GetDeltaTemperature();
-                float newTemperature = CoolHome.GetInsideTemperature() + deltaTemperature;
+                float newTemperature = DynamicTemperature.GetInsideTemperature() + deltaTemperature;
                 __instance.m_IndoorTemperatureCelsius = newTemperature;
                 GameManager.GetPlayerInVehicle().m_TempIncrease = deltaTemperature;
             }
@@ -34,7 +34,7 @@ namespace CoolHome
             static bool Prefix(ref string __result, GameObject fire)
             {
                 // automatikus tisztítás, ha van null kulcs
-                CoolHome.CleanupFires();
+                DynamicTemperature.CleanupFires();
 
                 if (fire == null)
                 {
@@ -42,7 +42,7 @@ namespace CoolHome
                     return false;
                 }
 
-                if (!CoolHome.fires.TryGetValue(fire, out string id))
+                if (!DynamicTemperature.fires.TryGetValue(fire, out string id))
                 {
                     id = fire.name;
 
@@ -62,7 +62,7 @@ namespace CoolHome
                         }
                     }
 
-                    CoolHome.fires[fire] = id;
+                    DynamicTemperature.fires[fire] = id;
                 }
 
                 __result = id;

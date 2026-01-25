@@ -2,11 +2,11 @@
 using MelonLoader;
 using TLD.TinyJSON;
 
-namespace CoolHome
+namespace DynamicTemperature
 {
     internal class SaveManager
     {
-        ModDataManager dm = new ModDataManager("CoolHome", true);
+        ModDataManager dm = new ModDataManager("DynamicTemperature", true);
 
         public void SaveSpaceManager(InteriorSpaceManagerProxy sm)
         {

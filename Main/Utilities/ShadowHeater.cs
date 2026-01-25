@@ -1,4 +1,4 @@
-﻿namespace CoolHome.Utilities
+﻿namespace DynamicTemperature.Utilities
 {
     public class ShadowHeater
     {

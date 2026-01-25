@@ -1,4 +1,4 @@
-﻿namespace CoolHome
+﻿namespace DynamicTemperature
 {
     internal class InteriorSpaceManagerProxy
     {

@@ -1,6 +1,6 @@
-﻿using CoolHome.Utilities;
+﻿using DynamicTemperature.Utilities;
 
-namespace CoolHome
+namespace DynamicTemperature
 {
     public class AuroraManagerProxy
     {

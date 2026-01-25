@@ -1,9 +1,9 @@
-﻿using CoolHome.Utilities;
+﻿using DynamicTemperature.Utilities;
 using Il2Cpp;
 using MelonLoader;
 using UnityEngine;
 
-namespace CoolHome
+namespace DynamicTemperature
 {
     [RegisterTypeInIl2Cpp]
     public class AuroraManager : MonoBehaviour
@@ -25,7 +25,7 @@ namespace CoolHome
 
         public AuroraManagerProxy SaveData()
         {
-            SaveManager sm = CoolHome.saveManager;
+            SaveManager sm = DynamicTemperature.saveManager;
             AuroraManagerProxy? dataToSave = new AuroraManagerProxy();
 
             dataToSave.LastAuroraStartedAt = LastAuroraStartedAt;
@@ -63,8 +63,8 @@ namespace CoolHome
                 IsAuroraActive = true;
             }
 
-            if (CoolHome.spaceManager.Instance is null) return;
-            WarmingWalls[] walls = CoolHome.spaceManager.Instance.GetComponentsInChildren<WarmingWalls>();
+            if (DynamicTemperature.spaceManager.Instance is null) return;
+            WarmingWalls[] walls = DynamicTemperature.spaceManager.Instance.GetComponentsInChildren<WarmingWalls>();
             foreach (WarmingWalls wall in walls)
             {
                 wall.AuroraHeat();

@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using MelonLoader;
 
-namespace CoolHome.Utilities
+namespace DynamicTemperature.Utilities
 {
     [RegisterTypeInIl2Cpp]
     internal class Preserve : MonoBehaviour

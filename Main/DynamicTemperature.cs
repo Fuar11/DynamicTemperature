@@ -8,17 +8,17 @@ using MelonLoader.Utils;
 using TLD.TinyJSON;
 using HarmonyLib;
 using ModSettings;
-using CoolHome.Utilities;
+using DynamicTemperature.Utilities;
 using UnityEngine.Events;
 using Il2CppTLD.Interactions;
 
-namespace CoolHome
+namespace DynamicTemperature
 {
-	public class CoolHome : MelonMod
+	public class DynamicTemperature : MelonMod
 	{
         public static InteriorSpaceManager spaceManager = new InteriorSpaceManager();
 
-        public static readonly string MODS_FOLDER_PATH = Path.Combine(MelonEnvironment.ModsDirectory, "CoolHome");
+        public static readonly string MODS_FOLDER_PATH = Path.Combine(MelonEnvironment.ModsDirectory, "DynamicTemperature");
         public static Dictionary<GameObject, string> fires = new Dictionary<GameObject, string>();
         public static Dictionary<string, string> indoorSpaces = new Dictionary<string, string>();
         internal static SaveManager saveManager = new SaveManager();
@@ -26,9 +26,9 @@ namespace CoolHome
 
         public override void OnInitializeMelon()
 		{
-            settings.AddToModSettings("CoolHome");
+            settings.AddToModSettings("DynamicTemperature");
             IndoorSpaces.LoadIndoorSpaces();
-			MelonLogger.Msg("CoolHome loaded!");
+			MelonLogger.Msg("DynamicTemperature loaded!");
         }
 
         public override void OnSceneWasInitialized(int buildIndex, string sceneName)
@@ -47,7 +47,7 @@ namespace CoolHome
 
             if (!GameManager.GetWeatherComponent().IsIndoorScene())
             {
-                CoolHome.spaceManager.EnterOutdoorScene();
+                DynamicTemperature.spaceManager.EnterOutdoorScene();
                 return;
             }
 
@@ -64,10 +64,10 @@ namespace CoolHome
             {
                 if (GameManager.GetWeatherComponent().IsIndoorScene())
                 {
-                    CoolHome.spaceManager.LeaveIndoorScene();
+                    DynamicTemperature.spaceManager.LeaveIndoorScene();
                     return;
                 }
-                CoolHome.spaceManager.LeaveOutdoorScene();
+                DynamicTemperature.spaceManager.LeaveOutdoorScene();
             }
         }
 
@@ -82,16 +82,16 @@ namespace CoolHome
             string spaceFile = "scene_" + spaceName + ".json";
             InteriorSpaceConfig data;
 
-            if (File.Exists(Path.Combine(CoolHome.MODS_FOLDER_PATH, spaceFile)))
+            if (File.Exists(Path.Combine(DynamicTemperature.MODS_FOLDER_PATH, spaceFile)))
             {
-                data = JSON.Load(File.ReadAllText(Path.Combine(CoolHome.MODS_FOLDER_PATH, spaceFile))).Make<InteriorSpaceConfig>();
+                data = JSON.Load(File.ReadAllText(Path.Combine(DynamicTemperature.MODS_FOLDER_PATH, spaceFile))).Make<InteriorSpaceConfig>();
                 data.UpdateByTags();
                 data.TransferProperties();
                 return data;
             }
             else
             {
-                Melon<CoolHome>.Logger.Msg("No config found for " + spaceName + ". Using default");
+                Melon<DynamicTemperature>.Logger.Msg("No config found for " + spaceName + ". Using default");
                 InteriorSpaceConfig defaultConfig = new InteriorSpaceConfig();
                 defaultConfig.TransferProperties();
                 return defaultConfig;
@@ -133,7 +133,7 @@ namespace CoolHome
                 foreach (var key in toRemove)
                     fires.Remove(key);
 
-                MelonLogger.Msg($"[CoolHomeFixMod] Cleaned up {toRemove.Count} null fire references.");
+                MelonLogger.Msg($"[DynamicTemperatureFixMod] Cleaned up {toRemove.Count} null fire references.");
             }
         }
     }

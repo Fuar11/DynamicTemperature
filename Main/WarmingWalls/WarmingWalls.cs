@@ -1,9 +1,9 @@
 ﻿using Il2Cpp;
 using MelonLoader;
 using UnityEngine;
-using CoolHome.Utilities;
+using DynamicTemperature.Utilities;
 
-namespace CoolHome
+namespace DynamicTemperature
 {
     [RegisterTypeInIl2Cpp]
     public class WarmingWalls : MonoBehaviour
@@ -22,11 +22,11 @@ namespace CoolHome
             StoredHeat = dataToLoad.storedHeat;
             ShadowHeaters = dataToLoad.shadowHeaters;
             TrackedLastAurora = dataToLoad.TrackedLastAurora;
-            Profile = CoolHome.LoadSceneConfig(dataToLoad.ProfileName);
+            Profile = DynamicTemperature.LoadSceneConfig(dataToLoad.ProfileName);
         }
         public WarmingWallsProxy SaveData()
         {
-            SaveManager sm = CoolHome.saveManager;
+            SaveManager sm = DynamicTemperature.saveManager;
             WarmingWallsProxy? dataToSave = new WarmingWallsProxy();
 
             dataToSave.Name = Name;
@@ -40,7 +40,7 @@ namespace CoolHome
 
         public void Heat(float rawHeat, float time = 0)
         {
-            float heat = rawHeat * CoolHome.settings.HeatGainCoefficient;
+            float heat = rawHeat * DynamicTemperature.settings.HeatGainCoefficient;
             if (Profile is null) return;
             TimeOfDay tod = GameManager.GetTimeOfDayComponent();
             float numSecondsDelta = time != 0 ? time : tod.GetTODSeconds(Time.deltaTime);
@@ -51,7 +51,7 @@ namespace CoolHome
         {
             if (Profile is null) return;
             float heat = Profile.AuroraPower;
-            if (CoolHome.settings.UseAuroraHeaters) heat += Profile.AuroraHeaterPower;
+            if (DynamicTemperature.settings.UseAuroraHeaters) heat += Profile.AuroraHeaterPower;
             Heat(heat, time);
         }
 
@@ -61,8 +61,8 @@ namespace CoolHome
             TimeOfDay tod = GameManager.GetTimeOfDayComponent();
 
             float deltaTemperature = this.GetDeltaTemperature();
-            float insideTemperature = CoolHome.GetInsideTemperature() - Profile.DeltaTemperature;
-            float outsideTemperature = CoolHome.GetOutsideTemperature();
+            float insideTemperature = DynamicTemperature.GetInsideTemperature() - Profile.DeltaTemperature;
+            float outsideTemperature = DynamicTemperature.GetOutsideTemperature();
             deltaTemperature += insideTemperature - outsideTemperature;
 
             float numSecondsDelta = time != 0 ? time : tod.GetTODSeconds(Time.deltaTime);
@@ -79,7 +79,7 @@ namespace CoolHome
             StoredHeat -= Profile.GetUValue() * Profile.Square * deltaTemperature * numSecondsDelta;
 
             float windowLoss = tod.IsDay() ? InteriorSpaceConfig.WINDOW_LOSS_DAY : InteriorSpaceConfig.WINDOW_LOSS_NIGHT;
-            StoredHeat -= windowLoss * Profile.WindowSquare * deltaTemperature * numSecondsDelta * CoolHome.settings.HeatLossCoefficient;
+            StoredHeat -= windowLoss * Profile.WindowSquare * deltaTemperature * numSecondsDelta * DynamicTemperature.settings.HeatLossCoefficient;
         }
 
         public void AirHeatLoss(float numSecondsDelta, float deltaTemperature)
@@ -89,12 +89,12 @@ namespace CoolHome
             float hoursPassed = numSecondsDelta / 3600;
 
             double airToLeave = Profile.AirChangesPerHour * Profile.AirVolume * InteriorSpaceConfig.AIR.Density * hoursPassed;
-            StoredHeat -= airToLeave * InteriorSpaceConfig.AIR.HeatCapacity * deltaTemperature * CoolHome.settings.HeatLossCoefficient;
+            StoredHeat -= airToLeave * InteriorSpaceConfig.AIR.HeatCapacity * deltaTemperature * DynamicTemperature.settings.HeatLossCoefficient;
         }
 
         public void MaybeCull()
         {
-            if (CoolHome.spaceManager.GetCurrentSpaceName() == Name || CoolHome.spaceManager.HasRegisteredHeaters(this) || StoredHeat > 1000)
+            if (DynamicTemperature.spaceManager.GetCurrentSpaceName() == Name || DynamicTemperature.spaceManager.HasRegisteredHeaters(this) || StoredHeat > 1000)
             {
                 FramesToCull = 60;
                 return;
@@ -105,7 +105,7 @@ namespace CoolHome
                 FramesToCull -= 1;
                 return;
             }
-            CoolHome.spaceManager.RemoveIrrelevantSpace(this);
+            DynamicTemperature.spaceManager.RemoveIrrelevantSpace(this);
             Destroy(this.gameObject);
         }
 
@@ -125,7 +125,7 @@ namespace CoolHome
                 sh.Seconds -= numSecondsDelta;
                 if (sh.Seconds < 0)
                 {
-                    CoolHome.spaceManager.UnregisterHeater(sh.PDID);
+                    DynamicTemperature.spaceManager.UnregisterHeater(sh.PDID);
                     killList.Add(sh);
                 }
             }
@@ -171,12 +171,12 @@ namespace CoolHome
 
         public void OnCreate()
         {
-            if (TrackedLastAurora || CoolHome.spaceManager.AuroraManager is null) return;
+            if (TrackedLastAurora || DynamicTemperature.spaceManager.AuroraManager is null) return;
 
-            float timePassedSinceAurora = CoolHome.spaceManager.AuroraManager.GetSecondsSinceLastAuroraStarted();
+            float timePassedSinceAurora = DynamicTemperature.spaceManager.AuroraManager.GetSecondsSinceLastAuroraStarted();
             if (timePassedSinceAurora == float.PositiveInfinity) return;
 
-            float auroraDuration = CoolHome.spaceManager.AuroraManager.GetLastAuroraLength();
+            float auroraDuration = DynamicTemperature.spaceManager.AuroraManager.GetLastAuroraLength();
             if (auroraDuration == 0) return;
 
             AuroraHeat(auroraDuration);

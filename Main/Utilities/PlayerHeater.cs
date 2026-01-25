@@ -3,17 +3,17 @@ using MelonLoader;
 using Il2Cpp;
 using Il2CppTLD.Gear;
 
-namespace CoolHome.Utilities
+namespace DynamicTemperature.Utilities
 {
     [RegisterTypeInIl2Cpp]
     internal class PlayerHeater : MonoBehaviour
     {
         void Update()
         {
-            string? CurrentSpaceName = CoolHome.spaceManager.GetCurrentSpaceName();
+            string? CurrentSpaceName = DynamicTemperature.spaceManager.GetCurrentSpaceName();
             if (CurrentSpaceName is null) return;
-            WarmingWalls? ww = CoolHome.spaceManager.GetCurrentSpace();
-            if (ww is null) ww = CoolHome.spaceManager.CreateNewSpace();
+            WarmingWalls? ww = DynamicTemperature.spaceManager.GetCurrentSpace();
+            if (ww is null) ww = DynamicTemperature.spaceManager.CreateNewSpace();
 
             float Heat = HeatSourceControl.PLAYER_POWER;
 
