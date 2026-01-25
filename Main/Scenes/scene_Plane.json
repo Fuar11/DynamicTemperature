@@ -3,5 +3,6 @@
 	"MaterialTag": "ALUMINIUM",
 	"SizeTag": "PLANE",
 	"WindowSquare": 1,
-	"InsulationRValue": 8.4
+	"InsulationRValue": 8.4,
+	"AuroraHeaterPower": 800,
 }
