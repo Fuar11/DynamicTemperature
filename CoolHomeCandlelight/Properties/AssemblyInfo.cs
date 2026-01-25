@@ -1,5 +1,5 @@
 ﻿using MelonLoader;
-using CoolHome;
+using DynamicTemperature;
 using System.Reflection;
 using System.Runtime.InteropServices;
 
@@ -7,15 +7,15 @@ using System.Runtime.InteropServices;
 
 //ModName, ModVersion, ModAuthor, and ModNamespace.ModClassInheritingFromMelonMod all need changed.
 
-[assembly: AssemblyTitle("CoolHomeCandlelight")]
-[assembly: AssemblyCopyright("yasenfire")]
+[assembly: AssemblyTitle("DynamicTemperatureCandlelight")]
+[assembly: AssemblyCopyright("Fuar, yasenfire")]
 
 //Version numbers in C# are a set of 1 to 4 positive integers separated by periods.
 //Mods typically use 3 numbers. For example: 1.2.1
 //The mod version need specified in three places.
-[assembly: AssemblyVersion("0.4.5")]
-[assembly: AssemblyFileVersion("0.4.5")]
-[assembly: MelonInfo(typeof(CoolHomeCandlelight.CoolHomeCandlelight), "CoolHomeCandlelight", "0.4.5", "yasenfire", null)]
+[assembly: AssemblyVersion("0.5.0")]
+[assembly: AssemblyFileVersion("0.5.0")]
+[assembly: MelonInfo(typeof(CoolHomeCandlelight.DynamicTemperatureCandlelight), "DynamicTemperatureCandlelight", "0.5.0", "Fuar, yasenfire", null)]
 
 //This tells MelonLoader that the mod is only for The Long Dark.
 [assembly: MelonGame("Hinterland", "TheLongDark")]

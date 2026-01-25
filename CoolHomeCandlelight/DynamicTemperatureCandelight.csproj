@@ -52,8 +52,8 @@
 	<ItemGroup>
 		<PackageReference Include="STBlade.Modding.TLD.Il2CppAssemblies.Windows" Version="2.51.0" />
 
-		<Reference Include="CoolHome">
-			<HintPath>$(ModsPath)/CoolHome.dll</HintPath>
+		<Reference Include="DynamicTemperature">
+			<HintPath>$(ModsPath)/DynamicTemperature.dll</HintPath>
 		</Reference>
 		<Reference Include="Candlelight">
 		  <HintPath>$(ModsPath)/Candlelight.dll</HintPath>

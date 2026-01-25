@@ -1,17 +1,17 @@
 ﻿using MelonLoader;
 using HarmonyLib;
 using Candlelight;
-using CoolHome;
+using DynamicTemperature;
 using Il2Cpp;
 using UnityEngine;
 
 namespace CoolHomeCandlelight
 {
-    public class CoolHomeCandlelight : MelonMod
+    public class DynamicTemperatureCandlelight : MelonMod
     {
         public override void OnInitializeMelon()
         {
-            MelonLogger.Msg("CoolHomeCandlelight loaded!");
+            MelonLogger.Msg("DynamicTemperatureCandlelight loaded!");
         }
 
         [HarmonyPatch(typeof(CandleItem), nameof(CandleItem.turnOn))]
@@ -19,7 +19,7 @@ namespace CoolHomeCandlelight
         {
             static void Postfix(CandleItem __instance)
             {
-                CoolHome.CoolHome.spaceManager.RegisterGearItemHeater(__instance.candleGearItem);
+                DynamicTemperature.DynamicTemperature.spaceManager.RegisterGearItemHeater(__instance.candleGearItem);
             }
         }
 
@@ -30,7 +30,7 @@ namespace CoolHomeCandlelight
             {
                 if (!__instance.isLit) return;
 
-                WarmingWalls? ww = CoolHome.CoolHome.spaceManager.GetSpaceAssociatedWithGearItem(__instance.candleGearItem);
+                WarmingWalls? ww = DynamicTemperature.DynamicTemperature.spaceManager.GetSpaceAssociatedWithGearItem(__instance.candleGearItem);
                 if (ww is null) return;
 
                 ww.Heat(90);
@@ -42,8 +42,8 @@ namespace CoolHomeCandlelight
         {
             static void Postfix(CandleItem __instance)
             {
-                string id = CoolHome.InteriorSpaceManager.GetGearItemId(__instance.candleGearItem);
-                CoolHome.CoolHome.spaceManager.UnregisterHeater(id);
+                string id = DynamicTemperature.InteriorSpaceManager.GetGearItemId(__instance.candleGearItem);
+                DynamicTemperature.DynamicTemperature.spaceManager.UnregisterHeater(id);
             }
         }
 
@@ -52,14 +52,14 @@ namespace CoolHomeCandlelight
         {
             static void Prefix(InteriorSpaceManager __instance)
             {
-                WarmingWalls? ww = CoolHome.CoolHome.spaceManager.GetCurrentSpace();
+                WarmingWalls? ww = DynamicTemperature.DynamicTemperature.spaceManager.GetCurrentSpace();
                 if (ww is null) return;
 
                 CandleItem[] allCandles = GameObject.FindObjectsOfType<CandleItem>();
                 foreach (CandleItem candle in allCandles)
                 {
                     if (!candle.isLit) continue;
-                    string id = CoolHome.InteriorSpaceManager.GetGearItemId(candle.candleGearItem);
+                    string id = DynamicTemperature.InteriorSpaceManager.GetGearItemId(candle.candleGearItem);
                     float remainingTime = Candlelight_Main.isEndless ? float.PositiveInfinity : Candlelight_Main.currentBurntimeSetting * 3600 - candle.burnTime * 3600;
                     ww.AddShadowHeater("CANDLE", id, 90, remainingTime);
                 }
@@ -93,7 +93,7 @@ namespace CoolHomeCandlelight
                     if (!wallComponents.Contains(entry.Value) || !candlesPresent.ContainsKey(entry.Key)) continue;
 
                     CandleItem candle = candlesPresent[entry.Key];
-                    string id = CoolHome.InteriorSpaceManager.GetGearItemId(candle.candleGearItem);
+                    string id = DynamicTemperature.InteriorSpaceManager.GetGearItemId(candle.candleGearItem);
                     float remainingTime = Candlelight_Main.isEndless ? float.PositiveInfinity : Candlelight_Main.currentBurntimeSetting * 3600 - candle.burnTime * 3600;
                     entry.Value.AddShadowHeater("CANDLE", id, 90, remainingTime);
                 }

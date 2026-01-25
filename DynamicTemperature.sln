@@ -5,7 +5,7 @@ VisualStudioVersion = 17.4.33205.214
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DynamicTemperature", "Main\DynamicTemperature.csproj", "{595ABC4B-CAD8-4DFA-8A72-0DAE056EF193}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CoolHomeCandlelight", "CoolHomeCandlelight\CoolHomeCandlelight.csproj", "{AD3B6EC7-82E3-4C8A-B49E-45409CAE8E05}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DynamicTemperatureCandelight", "CoolHomeCandlelight\DynamicTemperatureCandelight.csproj", "{AD3B6EC7-82E3-4C8A-B49E-45409CAE8E05}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
