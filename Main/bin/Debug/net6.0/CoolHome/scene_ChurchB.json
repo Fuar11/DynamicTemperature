@@ -1,0 +1,8 @@
+{
+  "Name": "ChurchB",
+  "MaterialTag": "WOOD",
+  "SizeTag": "SMALL",
+  "WindowSquare": 2.5,
+  "AuroraPower": 25,
+  "AirChangesPerHour": 2,
+}

@@ -1,0 +1,11 @@
+{
+  "Name": "MountainPassBuriedCabin",
+  "MaterialTag": "WOOD",
+  "SizeTag": "MEDIUM",
+  "WindowSquare": 4,
+  "AuroraPower": 320,
+  "AuroraHeaterPower": 400,
+  "InsulationRValue": 2,
+  "DeltaTemperature":  2,
+  "AirChangesPerHour": 1.2,
+}

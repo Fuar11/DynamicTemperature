@@ -1,0 +1,10 @@
+{
+  "Name": "MiningRegionMine",
+  "MaterialTag": "GRANITE",
+  "SizeTag": "HUGE",
+  "Thickness": 2,
+  "WindowSquare": 0,
+  "AuroraPower": 7000,
+  "AirChangesPerHour": 4,
+  "AirVolume": 8000,
+}

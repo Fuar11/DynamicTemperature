@@ -1,0 +1,8 @@
+{
+  "Name": "ControlTower",
+  "MaterialTag": "CONCRETE",
+  "SizeTag": "MEDIUM",
+  "WindowSquare": 20,
+  "AuroraPower": 2150,
+  "AuroraHeaterPower": 4500,
+}

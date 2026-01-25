@@ -1,0 +1,8 @@
+{
+  "Name": "CanneryWorkshopEntry",
+  "MaterialTag": "WOOD",
+  "SizeTag": "SMALL",
+  "WindowSquare": 0,
+  "AuroraPower": 250,
+  "AirChangesPerHour": 7,
+}

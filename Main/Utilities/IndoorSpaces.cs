@@ -30,6 +30,18 @@ namespace CoolHome.Utilities
             dict.Add("5fdeee7d-8796-4647-8465-650e19e1af1b", "CanneryWorkshopEntry");
             dict.Add("6a26ef71-113d-47c2-b780-63c72b5b31f3", "CanneryCafeteria");
             dict.Add("d0b7a488-bda8-4dd4-bca1-1d9efffde858", "MaintenanceShedEntry");
+            dict.Add("958f074d-65e4-4252-9264-d1eca4b36702", "BranchLineTunnelMaintenance");
+            dict.Add("72e0d714-51ce-4ba2-9160-0d365a1f41dc", "VacantDepot");
+            dict.Add("d2922081-6981-460b-960b-c9a8cfdc5562", "ControlTower");
+            dict.Add("bf8db818-39ef-4ff0-a7ce-37840aafc779", "MindfulCabin");
+            dict.Add("618b2b7f-75f4-4d7d-acfd-1565277c70ab", "DriftIslandCabin");
+            dict.Add("2c138156-47ed-407c-ae77-ebf324550774", "IdleCampCafeteria");
+            dict.Add("32703a2c-c4a4-470e-aec1-2cf5e76d2dcb", "IdleCampCabin");
+            dict.Add("9ca23b03-ff96-4c57-9738-912c2407e565", "IdleCampCabin");
+            dict.Add("80c6e827-dc5a-4b9a-b63a-0d0f806510ce", "AvalancheCabin");
+            dict.Add("1ca91ea0-66b9-4457-bc1a-feefc76e148c", "AvalancheCabin");
+            dict.Add("d5123abf-833e-4da6-8a12-991d6f133ec6", "AvalancheCabin");
+            dict.Add("98cc9056-6471-428b-b579-45b557e91923", "WeatherStationQuonset");
           
         }
 

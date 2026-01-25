@@ -1,0 +1,8 @@
+{
+  "Name": "WeatherStationQuonset",
+  "MaterialTag": "ALUMINUM",
+  "SizeTag": "MEDIUM",
+  "WindowSquare": 10,
+  "AuroraPower": 7000,
+  "AuroraHeaterPower": 500,
+}
