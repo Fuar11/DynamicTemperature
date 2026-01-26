@@ -329,7 +329,7 @@ namespace DynamicTemperature
             string name = GetIndoorSpaceName(ist);
             CurrentSpace = name;
             if (CurrentSpace == "SmallCave") CurrentSpaceMeta = "SmallCave";
-            Melon<DynamicTemperature>.Logger.Msg("Entering space named " + name);
+            //Melon<DynamicTemperature>.Logger.Msg("Entering space named " + name);
         }
 
         [HarmonyPatch(typeof(IndoorSpaceTrigger), nameof(IndoorSpaceTrigger.OnTriggerEnter))]

@@ -91,7 +91,7 @@ namespace DynamicTemperature
             }
             else
             {
-                Melon<DynamicTemperature>.Logger.Msg("No config found for " + spaceName + ". Using default");
+                //Melon<DynamicTemperature>.Logger.Msg("No config found for " + spaceName + ". Using default");
                 InteriorSpaceConfig defaultConfig = new InteriorSpaceConfig();
                 defaultConfig.TransferProperties();
                 return defaultConfig;
