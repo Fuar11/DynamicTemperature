@@ -1,8 +1,0 @@
-{
-	"Name": "WoodCabinC",
-	"MaterialTag": "WOOD",
-	"SizeTag": "SMALL",
-	"WindowSquare": 4,
-	"AuroraPower": 325,
-	"AIrChangesPerHour": 1.5,
-}

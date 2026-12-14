@@ -90,7 +90,7 @@
             return 1 / GetRValue();
         }
 
-        public void UpdateByTags()
+        public void UpdateMaterialAndSize()
         {
             if (MaterialTag == "WOOD") Material = WOOD;
             else if (MaterialTag == "CONCRETE") Material = CONCRETE;

@@ -1,9 +1,0 @@
-{
-  "Name": "RadioControlHutC",
-  "MaterialTag": "ALUMINUM",
-  "SizeTag": "SMALL",
-  "WindowSquare": 2,
-  "AuroraPower": 450,
-  "AuroraHeaterPower": 1500,
-  "Conductivity": 300,
-}

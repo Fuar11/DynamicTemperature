@@ -26,7 +26,7 @@ namespace DynamicTemperature
 
         public override void OnInitializeMelon()
 		{
-            settings.AddToModSettings("DynamicTemperature");
+            //settings.AddToModSettings("DynamicTemperature");
             IndoorSpaces.LoadIndoorSpaces();
 			MelonLogger.Msg("DynamicTemperature loaded!");
         }
@@ -85,7 +85,7 @@ namespace DynamicTemperature
             if (File.Exists(Path.Combine(DynamicTemperature.MODS_FOLDER_PATH, spaceFile)))
             {
                 data = JSON.Load(File.ReadAllText(Path.Combine(DynamicTemperature.MODS_FOLDER_PATH, spaceFile))).Make<InteriorSpaceConfig>();
-                data.UpdateByTags();
+                data.UpdateMaterialAndSize();
                 data.TransferProperties();
                 return data;
             }

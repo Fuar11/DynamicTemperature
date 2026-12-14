@@ -1,8 +1,0 @@
-{
-	"Name": "SmallCave",
-	"MaterialTag": "GRANITE",
-	"SizeTag": "SMALL",
-	"WindowSquare": 0,
-	"Thickness": 1,
-	"AirChangesPerHour": 10,
-}
