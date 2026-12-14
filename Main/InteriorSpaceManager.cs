@@ -318,12 +318,6 @@ namespace DynamicTemperature
             return parents;
         }
 
-        public string GetCarSpaceName(VehicleDoor door)
-        {
-            GameObject parent = door.transform.parent.gameObject;
-            return parent.transform.position.ToString();
-        }
-
         public void EnterIndoorSpace(IndoorSpaceTrigger ist)
         {
             string name = GetIndoorSpaceName(ist);
@@ -630,29 +624,6 @@ namespace DynamicTemperature
                 if (ww is null) return;
 
                 ww.Heat(1200);
-            }
-        }
-
-        [HarmonyPatch(typeof(PlayerInVehicle), nameof(PlayerInVehicle.EnterVehicle))]
-        internal class PlayerInVehicleEnterPatch
-        {
-            static void Postfix(PlayerInVehicle __instance)
-            {
-                VehicleDoor door = __instance.m_VehicleDoorUsed;
-                string name = DynamicTemperature.spaceManager.GetCarSpaceName(door);
-                DynamicTemperature.spaceManager.CurrentSpace = name;
-                string parentName = door.transform.parent.gameObject.name.ToLowerInvariant();
-                if (parentName.Contains("plane")) DynamicTemperature.spaceManager.CurrentSpaceMeta = "Plane";
-                else DynamicTemperature.spaceManager.CurrentSpaceMeta = "Truck";
-            }
-        }
-
-        [HarmonyPatch(typeof(PlayerInVehicle), nameof(PlayerInVehicle.ExitVehicle))]
-        internal class PlayerInVehicleExitPatch
-        {
-            static void Postfix()
-            {
-                DynamicTemperature.spaceManager.Leave();
             }
         }
     }

@@ -37,9 +37,6 @@
         public static WallSize LARGE  = new WallSize(150f, 0.4f, 800f, 0.25f);
         public static WallSize HUGE   = new WallSize(400f, 1f, 4000f, 0.05f);
 
-        public static WallSize TRUCK  = new WallSize(2f, 0.05f, 1f, 1f);
-        public static WallSize PLANE  = new WallSize(3f, 0.01f, 2f, 2f);
-
         public static Substance AIR       = new Substance(0.022f, 0.001293f, 1.007f);
         public static Substance WOOD      = new Substance(0.15f,  0.52f,     1.70f);
         public static Substance CONCRETE  = new Substance(1.51f,  2.00f,     0.88f);
@@ -103,8 +100,6 @@
             else if (SizeTag == "MEDIUM") Size = MEDIUM;
             else if (SizeTag == "LARGE") Size = LARGE;
             else if (SizeTag == "HUGE") Size = HUGE;
-            else if (SizeTag == "TRUCK") Size = TRUCK;
-            else if (SizeTag == "PLANE") Size = PLANE;
         }
 
         public void TransferProperties()

@@ -29,10 +29,6 @@ Each shelter has a configuration profile with various factors that determine how
 * Heaters: Certain larger shelters (like industrial buildings and bunkers) have heaters that power on during the aurora that greatly contribute to warming
 * And many many more factors like being underground, caves, damage/visible heat seeps, etc...
 
-## Vehicles
-
-Vehicles like cars, trucks and planes can also be warmed and maintain heat. Especially during the aurora. 
-
 ## Installation
 * Move **DynamicTemperature.dll** and **DynamicTemperature.json** in the downloaded ZIP to the Mods folder. Move **DynamicTemperature** folder to the Mods folder.
 * If you have Candlelight installed, move **DynamicTemperatureCandlelight.dll** to the Mods folder.

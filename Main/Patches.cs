@@ -15,7 +15,6 @@ namespace DynamicTemperature
                 float deltaTemperature = ww is null ? 0 : ww.GetDeltaTemperature();
                 float newTemperature = DynamicTemperature.GetInsideTemperature() + deltaTemperature;
                 __instance.m_IndoorTemperatureCelsius = newTemperature;
-                GameManager.GetPlayerInVehicle().m_TempIncrease = deltaTemperature;
             }
         }
 

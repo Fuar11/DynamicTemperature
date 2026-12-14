@@ -139,7 +139,6 @@
       <Content Include="Scenes\scene_MountainPassBuriedCabin.json" />
       <Content Include="Scenes\scene_MountainPassCabinA.json" />
       <Content Include="Scenes\scene_PensiveLookout.json" />
-      <Content Include="Scenes\scene_Plane.json" />
       <Content Include="Scenes\scene_PostOfficeA.json" />
       <Content Include="Scenes\scene_PrepperCacheA.json" />
       <Content Include="Scenes\scene_PrepperCacheB.json" />
@@ -165,7 +164,6 @@
       <Content Include="Scenes\scene_TrailerC.json" />
       <Content Include="Scenes\scene_TrailerD.json" />
       <Content Include="Scenes\scene_TrailerE.json" />
-      <Content Include="Scenes\scene_Truck.json" />
       <Content Include="Scenes\scene_VacantDepot.json" />
       <Content Include="Scenes\scene_WeatherStationQuonset.json" />
       <Content Include="Scenes\scene_WhalingMine.json" />
