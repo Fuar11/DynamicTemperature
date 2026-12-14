@@ -5,7 +5,7 @@ using DynamicTemperature;
 using Il2Cpp;
 using UnityEngine;
 
-namespace CoolHomeCandlelight
+namespace DynamicTemperatureCandlelight
 {
     public class DynamicTemperatureCandlelight : MelonMod
     {

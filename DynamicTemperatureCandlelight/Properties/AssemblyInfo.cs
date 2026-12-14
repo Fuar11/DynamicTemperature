@@ -15,7 +15,7 @@ using System.Runtime.InteropServices;
 //The mod version need specified in three places.
 [assembly: AssemblyVersion("1.0.0")]
 [assembly: AssemblyFileVersion("1.0.0")]
-[assembly: MelonInfo(typeof(CoolHomeCandlelight.DynamicTemperatureCandlelight), "DynamicTemperatureCandlelight", "1.0.0", "Fuar, yasenfire", null)]
+[assembly: MelonInfo(typeof(DynamicTemperatureCandlelight.DynamicTemperatureCandlelight), "DynamicTemperatureCandlelight", "1.0.0", "Fuar, yasenfire", null)]
 
 //This tells MelonLoader that the mod is only for The Long Dark.
 [assembly: MelonGame("Hinterland", "TheLongDark")]
