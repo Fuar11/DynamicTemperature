@@ -11,7 +11,8 @@ namespace DynamicTemperature
     {
         public string Name = "";
         public SceneProfile? Profile;
-        public double StoredHeat;
+        public double storedMassHeat;
+        public float storedAirHeat;
 
         private int FramesToCull = 60;
         private List<TrackedHeatSource> TrackedHeatSources = new List<TrackedHeatSource>();
@@ -19,7 +20,8 @@ namespace DynamicTemperature
         public void LoadData(DynamicTempSimProxy dataToLoad)
         {
             Name = dataToLoad.Name;
-            StoredHeat = dataToLoad.storedHeat;
+            storedMassHeat = dataToLoad.storedMassHeat;
+            storedAirHeat = dataToLoad.storedAirHeat;
             TrackedHeatSources = dataToLoad.trackedHeatSources;
             Profile = DynamicTemperature.LoadSceneProfile(dataToLoad.ProfileName);
         }
@@ -29,7 +31,8 @@ namespace DynamicTemperature
             DynamicTempSimProxy? dataToSave = new DynamicTempSimProxy();
 
             dataToSave.Name = Name;
-            dataToSave.storedHeat = StoredHeat;
+            dataToSave.storedMassHeat = storedMassHeat;
+            dataToSave.storedAirHeat = storedAirHeat;
             dataToSave.trackedHeatSources = TrackedHeatSources;
             dataToSave.ProfileName = Profile is null ? "default" : Profile.Name;
 
@@ -42,7 +45,7 @@ namespace DynamicTemperature
             if (Profile is null) return;
             TimeOfDay tod = GameManager.GetTimeOfDayComponent();
             float numSecondsDelta = time != 0 ? time : tod.GetTODSeconds(Time.deltaTime);
-            StoredHeat += heat * numSecondsDelta;
+            storedMassHeat += heat * numSecondsDelta;
         }
 
         // Heat from the space's electronics (and heaters, if that setting is on) while an aurora is active.
@@ -79,12 +82,10 @@ namespace DynamicTemperature
         public void FabricHeatLoss(float numSecondsDelta, float deltaTemperature)
         {
             if (Profile is null) return;
-            TimeOfDay tod = GameManager.GetTimeOfDayComponent();
-            StoredHeat -= 10 * numSecondsDelta;
-            StoredHeat -= Profile.GetUValue() * Profile.Square * deltaTemperature * numSecondsDelta;
+            storedMassHeat -= 10 * numSecondsDelta;
+            storedMassHeat -= Profile.GetUValue() * Profile.GetWallArea() * deltaTemperature * numSecondsDelta;
 
-            float windowLoss = tod.IsDay() ? SceneProfile.WINDOW_LOSS_DAY : SceneProfile.WINDOW_LOSS_NIGHT;
-            StoredHeat -= windowLoss * Profile.WindowSquare * deltaTemperature * numSecondsDelta * DynamicTemperature.settings.HeatLossCoefficient;
+            storedMassHeat -= SceneProfile.WINDOW_LOSS * Profile.WindowSquare * deltaTemperature * numSecondsDelta * DynamicTemperature.settings.HeatLossCoefficient;
         }
 
         public void AirHeatLoss(float numSecondsDelta, float deltaTemperature)
@@ -93,13 +94,13 @@ namespace DynamicTemperature
 
             float hoursPassed = numSecondsDelta / 3600;
 
-            double airToLeave = Profile.AirChangesPerHour * Profile.AirVolume * SceneProfile.AIR.Density * hoursPassed;
-            StoredHeat -= airToLeave * SceneProfile.AIR.HeatCapacity * deltaTemperature * DynamicTemperature.settings.HeatLossCoefficient;
+            float airToLeave = Profile.AirChangesPerHour * Profile.GetAirVolume() * SceneProfile.AIR.Density * hoursPassed;
+            storedAirHeat -= airToLeave * SceneProfile.AIR.HeatCapacity * deltaTemperature * DynamicTemperature.settings.HeatLossCoefficient;
         }
 
         public void MaybeCull()
         {
-            if (DynamicTemperature.dtManager.GetCurrentSpaceName() == Name || DynamicTemperature.dtManager.HasRegisteredHeaters(this) || StoredHeat > 1000)
+            if (DynamicTemperature.dtManager.GetCurrentSpaceName() == Name || DynamicTemperature.dtManager.HasRegisteredHeaters(this) || storedMassHeat > 1000)
             {
                 FramesToCull = 60;
                 return;
@@ -187,8 +188,8 @@ namespace DynamicTemperature
         public float GetDeltaTemperature()
         {
             if (Profile is null) return 0;
-            if (StoredHeat < 0) return 0;
-            return (float)(StoredHeat / (Profile.GetMass() * Profile.HeatCapacity * 1000));
+            if (storedMassHeat < 0) return 0;
+            return (float)(storedMassHeat / (Profile.GetMass() * Profile.HeatCapacity * 1000));
         }
 
         public void AddTrackedHeatSource(string type, string pdid, float power, float seconds)

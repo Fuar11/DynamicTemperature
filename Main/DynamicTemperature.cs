@@ -85,7 +85,7 @@ namespace DynamicTemperature
             if (File.Exists(Path.Combine(DynamicTemperature.MODS_FOLDER_PATH, spaceFile)))
             {
                 profile = JSON.Load(File.ReadAllText(Path.Combine(DynamicTemperature.MODS_FOLDER_PATH, spaceFile))).Make<SceneProfile>();
-                profile.UpdateMaterialAndSize();
+                profile.ResolveTags();
                 profile.TransferProperties();
                 return profile;
             }
