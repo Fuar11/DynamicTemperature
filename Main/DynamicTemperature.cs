@@ -91,7 +91,6 @@ namespace DynamicTemperature
             }
             else
             {
-                //Melon<DynamicTemperature>.Logger.Msg("No profile found for " + spaceName + ". Using default");
                 SceneProfile defaultProfile = new SceneProfile();
                 defaultProfile.TransferProperties();
                 return defaultProfile;
