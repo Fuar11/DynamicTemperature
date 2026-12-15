@@ -1,7 +1,7 @@
 {
-	"Name": "ForestryLookout",
+	"Name": "PensiveLookout",
 	"SizeTag": "SMALL",
 	"MaterialTag": "WOOD",
 	"WindowSquare": 15,
-	"AuroraPower": 425,
+	"AuroraPower": 425
 }

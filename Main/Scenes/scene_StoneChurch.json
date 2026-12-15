@@ -1,8 +1,8 @@
 {
-  "Name": "LighthouseA",
+  "Name": "StoneChurch",
   "SizeTag": "LARGE",
   "MaterialTag": "BRICK",
   "WindowSquare": 0,
   "Thickness": 1,
-  "AirChangesPerHour": 15,
+  "AirChangesPerHour": 15
 }

@@ -1,8 +1,8 @@
 {
-	"Name": "BlackrockBarracks",
+	"Name": "BlackrockInteriorASurvival",
 	"MaterialTag": "CONCRETE",
 	"SizeTag": "HUGE",
 	"WindowSquare": 10,
 	"AuroraPower": 6000,
-	"AuroraHeaterPower": 17000,
+	"AuroraHeaterPower": 17000
 }

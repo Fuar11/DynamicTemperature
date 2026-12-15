@@ -20,7 +20,7 @@ namespace DynamicTemperature
 
         public static readonly string MODS_FOLDER_PATH = Path.Combine(MelonEnvironment.ModsDirectory, "DynamicTemperature");
         public static Dictionary<GameObject, string> fires = new Dictionary<GameObject, string>();
-        public static Dictionary<string, string> indoorSpaces = new Dictionary<string, string>();
+        public static Dictionary<string, string> indoorSpaces = new Dictionary<string, string>(); //no loading screens
         internal static SaveManager saveManager = new SaveManager();
         internal static Settings settings = new Settings();
 

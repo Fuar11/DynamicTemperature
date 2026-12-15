@@ -1,7 +1,7 @@
 {
   "Name": "CommunityHallA",
   "MaterialTag": "CONCRETE",
-  "SizeTag": "lARGE",
+  "SizeTag": "LARGE",
   "WindowSquare": 12,
   "AuroraPower": 350,
   "AuroraHeaterPower": 500

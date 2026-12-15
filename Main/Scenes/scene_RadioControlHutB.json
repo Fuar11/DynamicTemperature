@@ -3,7 +3,7 @@
   "MaterialTag": "WOOD",
   "SizeTag": "SMALL",
   "WindowSquare": 3,
-  "AuroraPower": 2200
+  "AuroraPower": 2200,
   "AuroraHeaterPower": 1500,
-  "Conductivity": 200,
+  "Conductivity": 200
 }

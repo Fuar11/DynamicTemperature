@@ -1,8 +1,8 @@
 ﻿{
-	"Name": "b965fe3b-9dd8-4e48-9bf0-9c32680eef7f",
+	"Name": "DamCaveTransitionZone",
 	"MaterialTag": "GRANITE",
 	"SizeTag": "HUGE",
 	"WindowSquare": 0,
 	"Thickness": 1,
-	"AirChangesPerHour": 10,
+	"AirChangesPerHour": 10
 }

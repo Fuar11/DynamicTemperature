@@ -1,8 +1,8 @@
 {
-  "Name": "IdleCampCafeteria",
+  "Name": "IdleCampCabin",
   "MaterialTag": "WOOD",
   "SizeTag": "MEDIUM",
   "WindowSquare": 8,
   "AuroraPower": 250,
-  "AuroraHeaterPower": 500,
+  "AuroraHeaterPower": 500
 }

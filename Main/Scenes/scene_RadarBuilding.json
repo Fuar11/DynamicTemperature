@@ -1,8 +1,8 @@
 {
-  "Name": "WeatherStationQuonset",
-  "MaterialTag": "ALUMINUM",
+  "Name": "RadarBuilding",
+  "MaterialTag": "ALUMINIUM",
   "SizeTag": "MEDIUM",
   "WindowSquare": 10,
   "AuroraPower": 7000,
-  "AuroraHeaterPower": 500,
+  "AuroraHeaterPower": 500
 }

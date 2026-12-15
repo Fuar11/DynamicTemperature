@@ -1,8 +1,8 @@
 {
-  "Name": "WhalingMine",
+  "Name": "HighwayMineTransitionZone",
   "MaterialTag": "GRANITE",
   "SizeTag": "LARGE",
   "WindowSquare": 0,
   "AirChangesPerHour": 7,
-  "AuroraPower": 170,
+  "AuroraPower": 170
 }

@@ -1,8 +1,8 @@
 {
   "Name": "MiltonHouseF2",
   "MaterialTag": "WOOD",
-  "SizeTag": "MEDIUMM",
+  "SizeTag": "MEDIUM",
   "WindowSquare": 5,
   "AuroraPower": 400,
-  "AuroraHeaterPower": 250,
+  "AuroraHeaterPower": 250
 }

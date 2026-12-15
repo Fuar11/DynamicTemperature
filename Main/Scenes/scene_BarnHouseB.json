@@ -2,6 +2,6 @@
   "Name": "BarnHouseB",
   "MaterialTag": "WOOD",
   "SizeTag": "SMALL",
-  "WindowSquare": 3
-  "AuroraPower": 220,
+  "WindowSquare": 3,
+  "AuroraPower": 220
 }

@@ -1,7 +1,7 @@
 {
-	"Name": "BlackrockBarracks",
+	"Name": "BlackrockInfirmiary",
 	"MaterialTag": "BRICK",
 	"SizeTag": "MEDIUM",
 	"WindowSquare": 8,
-	"AuroraPower": 290,
+	"AuroraPower": 290
 }

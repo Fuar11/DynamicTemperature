@@ -1,7 +1,7 @@
 {
-  "Name": "MountaineersHut",
+  "Name": "BricklayersRetreat",
   "MaterialTag": "BRICK",
   "SizeTag": "SMALL",
   "WindowSquare": 0,
-  "AirChangesPerHour": 8,
+  "AirChangesPerHour": 8
 }

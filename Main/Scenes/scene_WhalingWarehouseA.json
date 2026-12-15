@@ -1,9 +1,9 @@
 {
   "Name": "WhalingWarehouseA",
-  "MaterialTag": "ALUMINUM",
+  "MaterialTag": "ALUMINIUM",
   "SizeTag": "HUGE",
   "AirChangesPerHour": 2,
   "WindowSquare": 16,
   "AuroraPower": 5000,
-  "AuroraHeaterPower": 12000,
+  "AuroraHeaterPower": 12000
 }
