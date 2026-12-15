@@ -2,12 +2,11 @@
 
 namespace DynamicTemperature
 {
-    public class WarmingWallsProxy
+    public class DynamicTempSimProxy
     {
         public string Name = "";
         public double storedHeat = 0;
-        public List<ShadowHeater> shadowHeaters = new List<ShadowHeater>();
+        public List<TrackedHeatSource> trackedHeatSources = new List<TrackedHeatSource>();
         public string ProfileName = "default";
-        public bool TrackedLastAurora = false;
     }
 }

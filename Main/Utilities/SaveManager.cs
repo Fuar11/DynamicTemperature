@@ -8,21 +8,21 @@ namespace DynamicTemperature
     {
         ModDataManager dm = new ModDataManager("DynamicTemperature", true);
 
-        public void SaveSpaceManager(InteriorSpaceManagerProxy sm)
+        public void SaveSpaceManager(DynamicTempManagerProxy sm)
         {
             string dataString = JSON.Dump(sm);
             dm.Save(dataString);
         }
 
-        public InteriorSpaceManagerProxy LoadSpaceManager()
+        public DynamicTempManagerProxy LoadSpaceManager()
         {
             string? dataString = dm.Load();
             if (dataString is null) {
-                return new InteriorSpaceManagerProxy();
+                return new DynamicTempManagerProxy();
             }
 
-            InteriorSpaceManagerProxy? data = JSON.Load(dataString).Make<InteriorSpaceManagerProxy>();
-            return data is not null ? data : new InteriorSpaceManagerProxy();
+            DynamicTempManagerProxy? data = JSON.Load(dataString).Make<DynamicTempManagerProxy>();
+            return data is not null ? data : new DynamicTempManagerProxy();
         }
     }
 }

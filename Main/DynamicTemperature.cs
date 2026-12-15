@@ -16,7 +16,7 @@ namespace DynamicTemperature
 {
 	public class DynamicTemperature : MelonMod
 	{
-        public static InteriorSpaceManager spaceManager = new InteriorSpaceManager();
+        public static DynamicTempManager dtManager = new DynamicTempManager();
 
         public static readonly string MODS_FOLDER_PATH = Path.Combine(MelonEnvironment.ModsDirectory, "DynamicTemperature");
         public static Dictionary<GameObject, string> fires = new Dictionary<GameObject, string>();
@@ -27,7 +27,7 @@ namespace DynamicTemperature
         public override void OnInitializeMelon()
 		{
             //settings.AddToModSettings("DynamicTemperature");
-            IndoorSpaces.LoadIndoorSpaces();
+            LoadIndoorSpaces();
 			MelonLogger.Msg("DynamicTemperature loaded!");
         }
 
@@ -39,21 +39,21 @@ namespace DynamicTemperature
 
             if (sceneNameLower.Contains("menu") || sceneNameLower.Contains("boot"))
             {
-                if (spaceManager.IsInitialized()) spaceManager.Deinit();
+                if (dtManager.IsInitialized()) dtManager.Deinit();
                 return;
             }
 
-            if (!spaceManager.IsInitialized()) spaceManager.Init();
+            if (!dtManager.IsInitialized()) dtManager.Init();
 
             if (!GameManager.GetWeatherComponent().IsIndoorScene())
             {
-                DynamicTemperature.spaceManager.EnterOutdoorScene();
+                DynamicTemperature.dtManager.EnterOutdoorScene();
                 return;
             }
 
             if (!sceneName.Contains("_SANDBOX") && !sceneName.Contains("_DLC") && !sceneName.Contains("_WILDLIFE"))
             {
-                spaceManager.EnterIndoorScene(sceneName);
+                dtManager.EnterIndoorScene(sceneName);
             }
         }
 
@@ -64,37 +64,37 @@ namespace DynamicTemperature
             {
                 if (GameManager.GetWeatherComponent().IsIndoorScene())
                 {
-                    DynamicTemperature.spaceManager.LeaveIndoorScene();
+                    DynamicTemperature.dtManager.LeaveIndoorScene();
                     return;
                 }
-                DynamicTemperature.spaceManager.LeaveOutdoorScene();
+                DynamicTemperature.dtManager.LeaveOutdoorScene();
             }
         }
 
-        public static InteriorSpaceConfig LoadSceneConfig(string spaceName)
+        public static SceneProfile LoadSceneProfile(string spaceName)
         {
 
             if (spaceName.ToLowerInvariant().Contains("-"))
             {
-                spaceName = IndoorSpaces.FindIndoorSpaceByGUID(spaceName);
+                spaceName = FindIndoorSpaceByGUID(spaceName);
             }
 
             string spaceFile = "scene_" + spaceName + ".json";
-            InteriorSpaceConfig data;
+            SceneProfile profile;
 
             if (File.Exists(Path.Combine(DynamicTemperature.MODS_FOLDER_PATH, spaceFile)))
             {
-                data = JSON.Load(File.ReadAllText(Path.Combine(DynamicTemperature.MODS_FOLDER_PATH, spaceFile))).Make<InteriorSpaceConfig>();
-                data.UpdateMaterialAndSize();
-                data.TransferProperties();
-                return data;
+                profile = JSON.Load(File.ReadAllText(Path.Combine(DynamicTemperature.MODS_FOLDER_PATH, spaceFile))).Make<SceneProfile>();
+                profile.UpdateMaterialAndSize();
+                profile.TransferProperties();
+                return profile;
             }
             else
             {
-                //Melon<DynamicTemperature>.Logger.Msg("No config found for " + spaceName + ". Using default");
-                InteriorSpaceConfig defaultConfig = new InteriorSpaceConfig();
-                defaultConfig.TransferProperties();
-                return defaultConfig;
+                //Melon<DynamicTemperature>.Logger.Msg("No profile found for " + spaceName + ". Using default");
+                SceneProfile defaultProfile = new SceneProfile();
+                defaultProfile.TransferProperties();
+                return defaultProfile;
             }
         }
 
@@ -104,7 +104,7 @@ namespace DynamicTemperature
             Weather w = GameManager.GetWeatherComponent();
             ExperienceModeManager emm = GameManager.GetExperienceModeManagerComponent();
 
-            WarmingWalls? ww = spaceManager.GetCurrentSpace();
+            DynamicTempSim? ww = dtManager.GetCurrentSpace();
             float DeltaTemperature = ww is not null && ww.Profile is not null ? ww.Profile.DeltaTemperature : 0;
 
             return w.m_BaseTemperature + emm.GetOutdoorTempDropCelcius(tod.GetDayNumber()) * -1 + DeltaTemperature;
@@ -135,6 +135,48 @@ namespace DynamicTemperature
 
                 MelonLogger.Msg($"[DynamicTemperatureFixMod] Cleaned up {toRemove.Count} null fire references.");
             }
+        }
+
+        
+        public static void LoadIndoorSpaces()
+        {
+
+            Dictionary<string, string> dict = DynamicTemperature.indoorSpaces;
+
+            dict.Add("b451484f-4fc5-469f-99e5-fbe4218e68f3", "ForestryLookout");
+            dict.Add("17148e0f-a90f-4d23-9c4c-bdeee4a830ab", "AbandonedLookout");
+            dict.Add("8b29ee98-3d9f-4ee5-acbb-dded27da5eee", "StoneChurch");
+            dict.Add("c4886b0c-e1d7-445c-a871-17b37f57359b", "MountaineersHut");
+            dict.Add("b138cff9-dbef-4e37-ae16-ffad66111c8a", "BlackrockWorkshop");
+            dict.Add("b0a326f4-b27a-45d0-889e-8ac1ae98136f", "BlackrockBarracks");
+            dict.Add("777d66c7-7f9f-4328-b2f6-b53c0caaed01", "BlackrockInfirmiary");
+            dict.Add("ab2614de-c778-4cec-aa1f-a3ecf703ca1c", "BlackrockAdmin");
+            dict.Add("8e9f6026-82ca-4dc4-94b7-f5a910c284f1", "BlackrockGuardhouse");
+            dict.Add("de2aea18-5050-4508-bb25-9e050a60f1ce", "BricklayersRetreat");
+            dict.Add("0212c714-bb7f-4056-8d0a-e0b05e9951eb", "MiltonParkOffice");
+            dict.Add("a6c46bb6-9df1-49c9-8605-65bdad9190f0", "PensiveLookout");
+            dict.Add("9ecbb06b-9bf5-4706-af60-5764b8b342b7", "CanneryWarehouse");
+            dict.Add("5fdeee7d-8796-4647-8465-650e19e1af1b", "CanneryWorkshopEntry");
+            dict.Add("6a26ef71-113d-47c2-b780-63c72b5b31f3", "CanneryCafeteria");
+            dict.Add("d0b7a488-bda8-4dd4-bca1-1d9efffde858", "MaintenanceShedEntry");
+            dict.Add("958f074d-65e4-4252-9264-d1eca4b36702", "BranchLineTunnelMaintenance");
+            dict.Add("72e0d714-51ce-4ba2-9160-0d365a1f41dc", "VacantDepot");
+            dict.Add("d2922081-6981-460b-960b-c9a8cfdc5562", "ControlTower");
+            dict.Add("bf8db818-39ef-4ff0-a7ce-37840aafc779", "MindfulCabin");
+            dict.Add("618b2b7f-75f4-4d7d-acfd-1565277c70ab", "DriftIslandCabin");
+            dict.Add("2c138156-47ed-407c-ae77-ebf324550774", "IdleCampCafeteria");
+            dict.Add("32703a2c-c4a4-470e-aec1-2cf5e76d2dcb", "IdleCampCabin");
+            dict.Add("9ca23b03-ff96-4c57-9738-912c2407e565", "IdleCampCabin");
+            dict.Add("80c6e827-dc5a-4b9a-b63a-0d0f806510ce", "AvalancheCabin");
+            dict.Add("1ca91ea0-66b9-4457-bc1a-feefc76e148c", "AvalancheCabin");
+            dict.Add("d5123abf-833e-4da6-8a12-991d6f133ec6", "AvalancheCabin");
+            dict.Add("98cc9056-6471-428b-b579-45b557e91923", "WeatherStationQuonset");
+          
+        }
+
+        public static string FindIndoorSpaceByGUID(string GUID)
+        {
+            return DynamicTemperature.indoorSpaces.GetValueOrDefault(GUID);
         }
     }
 }

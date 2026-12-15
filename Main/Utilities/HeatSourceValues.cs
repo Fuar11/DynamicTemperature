@@ -1,6 +1,6 @@
 ﻿namespace DynamicTemperature.Utilities
 {
-    internal class HeatSourceControl
+    internal class HeatSourceValues
     {
         public static float FIRE_POWER = 3000;
         public static float FIRE_TEMP_POWER_PER_C = 1000 / 3;

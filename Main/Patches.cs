@@ -11,7 +11,7 @@ namespace DynamicTemperature
         {
             static void Postfix(Weather __instance)
             {
-                WarmingWalls? ww = DynamicTemperature.spaceManager.GetCurrentSpace();
+                DynamicTempSim? ww = DynamicTemperature.dtManager.GetCurrentSpace();
                 float deltaTemperature = ww is null ? 0 : ww.GetDeltaTemperature();
                 float newTemperature = DynamicTemperature.GetInsideTemperature() + deltaTemperature;
                 __instance.m_IndoorTemperatureCelsius = newTemperature;
@@ -27,7 +27,7 @@ namespace DynamicTemperature
             }
         }
 
-        [HarmonyPatch(typeof(InteriorSpaceManager), "GetFireId")]
+        [HarmonyPatch(typeof(DynamicTempManager), "GetFireId")]
         internal static class Patch_GetFireId
         {
             static bool Prefix(ref string __result, GameObject fire)

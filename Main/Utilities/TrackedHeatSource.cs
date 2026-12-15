@@ -1,15 +1,15 @@
 ﻿namespace DynamicTemperature.Utilities
 {
-    public class ShadowHeater
+    public class TrackedHeatSource
     {
         public string Type = "FIRE";
         public string PDID = "";
         public float Power = 0;
         public float Seconds = 0;
 
-        public ShadowHeater() { }
+        public TrackedHeatSource() { }
 
-        public ShadowHeater(string type, string pdid, float power, float seconds)
+        public TrackedHeatSource(string type, string pdid, float power, float seconds)
         {
             Type = type;
             PDID = pdid;

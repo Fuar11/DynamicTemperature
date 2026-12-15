@@ -1,6 +1,6 @@
 ﻿namespace DynamicTemperature
 {
-    public class InteriorSpaceConfig
+    public class SceneProfile
     {
         public class Substance
         {
