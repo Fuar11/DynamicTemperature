@@ -18,13 +18,7 @@
         public static readonly Substance GRANITE   = new Substance(2.4f,   2.60f,     0.79f,     1f);
         public static readonly Substance BRICK     = new Substance(0.7f,   1.90f,     0.80f,     0.25f);
 
-        // Window heat loss
-        public const float WINDOW_LOSS = 3f;
-
-        // Resistance of the air on both faces of any wall,
-        // Applies regardless of what the wall is made of
-        public const float SURFACE_FILM_R_OUT = 0.04f;
-        public const float SURFACE_FILM_R_IN = 0.13f;
+        // Physics constants (window loss, surface films etc.) are in ThermalConstants.
 
 
         // ---------------------------------------------------------------------
@@ -33,7 +27,7 @@
 
         public string Name = "default";  // must match the file name: scene_<Name>.json
 
-        // Interior dimensions, m. Defaults are a 6 x 6 m room with 2.5 m walls until a building is measured.
+        // Interior dimensions, in metres.
         public float Width = 6f;
         public float Length = 6f;
         public float WallHeight = 2.5f;  // floor to where the roof starts
@@ -52,7 +46,7 @@
         // Optional overrides. 0 means "use the material's value"
         public float Conductivity = 0;
         public float Density = 0;
-        public float HeatCapacity = 0;
+        public float SpecificHeat = 0;
         public float Thickness = 0; //thickness of the walls in metres
 
         public float AirChangesPerHour = 0;  // drafts: how many times per hour the air is replaced
@@ -68,6 +62,9 @@
         public Substance Material = WOOD;
         public FloorType Floor = FloorType.Slab;
         public RoofType Roof = RoofType.Flat;
+
+        // The physics view of this profile, built by DynamicTemperature.LoadSceneProfile. Not set in JSON.
+        public BuildingModel? Model;
 
         // ---------------------------------------------------------------------
         // Setup (called by DynamicTemperature.LoadSceneProfile)
@@ -101,6 +98,7 @@
                 case "SHED":    Roof = RoofType.Shed;    break;
                 case "AFRAME":  Roof = RoofType.AFrame;  break;
                 case "QUONSET": Roof = RoofType.Quonset; break;
+                case "BUNKER":  Roof = RoofType.Bunker;  break;
             }
         }
 
@@ -109,12 +107,13 @@
         {
             if (Conductivity == 0) Conductivity = Material.Conductivity;
             if (Density == 0)      Density = Material.Density;
-            if (HeatCapacity == 0) HeatCapacity = Material.HeatCapacity;
+            if (SpecificHeat == 0) SpecificHeat = Material.SpecificHeat;
             if (Thickness == 0)    Thickness = Material.DefaultThickness;
         }
 
         // ---------------------------------------------------------------------
-        // Geometry (roof shape, attic and floor are not included yet)
+        // OLD MODEL: everything below is only used by the current (one-node) sim.
+        // Remove in pass 2; BuildingModel replaces it.
         // ---------------------------------------------------------------------
 
         // Floor area, m².
@@ -155,7 +154,7 @@
         // Wall thermal resistance, m²·K/W.
         public float GetRValue()
         {
-            return Thickness / Conductivity + InsulationRValue + SURFACE_FILM_R_IN + SURFACE_FILM_R_OUT;
+            return Thickness / Conductivity + InsulationRValue + ThermalConstants.SURFACE_FILM_R_IN + ThermalConstants.SURFACE_FILM_R_OUT;
         }
 
         // Wall heat-loss rate, W/(m²·K).

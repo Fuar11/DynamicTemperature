@@ -87,14 +87,16 @@ namespace DynamicTemperature
                 profile = JSON.Load(File.ReadAllText(Path.Combine(DynamicTemperature.MODS_FOLDER_PATH, spaceFile))).Make<SceneProfile>();
                 profile.ResolveTags();
                 profile.TransferProperties();
-                return profile;
             }
             else
             {
-                SceneProfile defaultProfile = new SceneProfile();
-                defaultProfile.TransferProperties();
-                return defaultProfile;
+                profile = new SceneProfile();
+                profile.TransferProperties();
             }
+
+            profile.Model = new BuildingModel(profile);
+            MelonLogger.Msg(profile.Model.Describe());
+            return profile;
         }
 
         public static float GetInsideTemperature()

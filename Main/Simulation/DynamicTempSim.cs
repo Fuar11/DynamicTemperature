@@ -85,7 +85,7 @@ namespace DynamicTemperature
             storedMassHeat -= 10 * numSecondsDelta;
             storedMassHeat -= Profile.GetUValue() * Profile.GetWallArea() * deltaTemperature * numSecondsDelta;
 
-            storedMassHeat -= SceneProfile.WINDOW_LOSS * Profile.WindowSquare * deltaTemperature * numSecondsDelta * DynamicTemperature.settings.HeatLossCoefficient;
+            storedMassHeat -= ThermalConstants.WINDOW_LOSS * Profile.WindowSquare * deltaTemperature * numSecondsDelta * DynamicTemperature.settings.HeatLossCoefficient;
         }
 
         public void AirHeatLoss(float numSecondsDelta, float deltaTemperature)
@@ -95,7 +95,7 @@ namespace DynamicTemperature
             float hoursPassed = numSecondsDelta / 3600;
 
             float airToLeave = Profile.AirChangesPerHour * Profile.GetAirVolume() * SceneProfile.AIR.Density * hoursPassed;
-            storedAirHeat -= airToLeave * SceneProfile.AIR.HeatCapacity * deltaTemperature * DynamicTemperature.settings.HeatLossCoefficient;
+            storedAirHeat -= airToLeave * SceneProfile.AIR.SpecificHeat * deltaTemperature * DynamicTemperature.settings.HeatLossCoefficient;
         }
 
         public void MaybeCull()
@@ -189,7 +189,7 @@ namespace DynamicTemperature
         {
             if (Profile is null) return 0;
             if (storedMassHeat < 0) return 0;
-            return (float)(storedMassHeat / (Profile.GetMass() * Profile.HeatCapacity * 1000));
+            return (float)(storedMassHeat / (Profile.GetMass() * Profile.SpecificHeat * 1000));
         }
 
         public void AddTrackedHeatSource(string type, string pdid, float power, float seconds)
