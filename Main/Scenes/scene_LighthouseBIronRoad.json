@@ -1,0 +1,13 @@
+{
+  "Name": "LighthouseBIronRoad",
+  "Width": 40,
+  "Length": 175,
+  "WallHeight": 15,
+  "RoofHeight": 0,
+  "MaterialTag": "GRANITE",
+  "FloorTag": "UNDERGROUND",
+  "RoofTag": "BUNKER",
+  "Attic": false,
+  "WindowSquare": 2.4,
+  "AirChangesPerHour": 10
+}

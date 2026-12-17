@@ -1,8 +1,14 @@
 {
   "Name": "ChurchB",
+  "Width": 8.3,
+  "Length": 14.5,
+  "WallHeight": 2.77,
+  "RoofHeight": 3.2,
   "MaterialTag": "WOOD",
-  "SizeTag": "SMALL",
-  "WindowSquare": 2.5,
+  "FloorTag": "SLAB",
+  "RoofTag": "GABLE",
+  "Attic": false,
+  "WindowSquare": 10.62,
   "AuroraPower": 25,
   "AirChangesPerHour": 2
 }

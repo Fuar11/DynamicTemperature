@@ -1,7 +1,13 @@
 {
-	"Name": "TrailerC",
-	"MaterialTag": "WOOD",
-	"SizeTag": "SMALL",
-	"WindowSquare": 4,
-	"AuroraPower": 250
+  "Name": "TrailerC",
+  "Width": 14,
+  "Length": 4.1,
+  "WallHeight": 1.9,
+  "RoofHeight": 0,
+  "MaterialTag": "WOOD",
+  "FloorTag": "SLAB",
+  "RoofTag": "FLAT",
+  "Attic": false,
+  "WindowSquare": 4.2,
+  "AuroraPower": 250
 }

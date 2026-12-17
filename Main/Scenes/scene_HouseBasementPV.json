@@ -1,8 +1,14 @@
 {
   "Name": "HouseBasementPV",
-  "SizeTag": "SMALL",
+  "Width": 18,
+  "Length": 5.5,
+  "WallHeight": 3,
+  "RoofHeight": 0,
   "MaterialTag": "CONCRETE",
-  "WindowSquare": 2,
+  "FloorTag": "UNDERGROUND",
+  "RoofTag": "FLAT",
+  "Attic": false,
+  "WindowSquare": 1,
   "AuroraPower": 250,
   "AuroraHeaterPower": 300
 }

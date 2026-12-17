@@ -1,11 +1,17 @@
 {
   "Name": "MountainPassBuriedCabin",
+  "Width": 7.6,
+  "Length": 13,
+  "WallHeight": 3,
+  "RoofHeight": 4.6,
   "MaterialTag": "WOOD",
-  "SizeTag": "MEDIUM",
-  "WindowSquare": 4,
+  "FloorTag": "UNDERGROUND",
+  "RoofTag": "GABLE",
+  "Attic": false,
+  "WindowSquare": 1,
   "AuroraPower": 320,
   "AuroraHeaterPower": 400,
   "InsulationRValue": 2,
-  "DeltaTemperature":  2,
+  "DeltaTemperature": 2,
   "AirChangesPerHour": 1.2
 }

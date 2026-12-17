@@ -1,8 +1,14 @@
 {
   "Name": "FarmHouseABasement",
+  "Width": 15,
+  "Length": 15,
+  "WallHeight": 3,
+  "RoofHeight": 0,
   "MaterialTag": "CONCRETE",
-  "SizeTag": "MEDIUM",
-  "WindowSquare": 1.5,
+  "FloorTag": "UNDERGROUND",
+  "RoofTag": "FLAT",
+  "Attic": true,
+  "WindowSquare": 0.7,
   "AuroraPower": 220,
   "AuroraHeaterPower": 260
 }

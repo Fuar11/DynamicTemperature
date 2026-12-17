@@ -1,7 +1,13 @@
 {
   "Name": "BarnHouseB",
+  "Width": 9.1,
+  "Length": 16.3,
+  "WallHeight": 3,
+  "RoofHeight": 2.8,
   "MaterialTag": "WOOD",
-  "SizeTag": "SMALL",
-  "WindowSquare": 3,
+  "FloorTag": "SLAB",
+  "RoofTag": "GABLE",
+  "Attic": false,
+  "WindowSquare": 6.4,
   "AuroraPower": 220
 }

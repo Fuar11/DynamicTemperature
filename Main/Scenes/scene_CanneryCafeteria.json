@@ -1,8 +1,14 @@
 {
   "Name": "CanneryCafeteria",
+  "Width": 17,
+  "Length": 5.3,
+  "WallHeight": 3.6,
+  "RoofHeight": 0,
   "MaterialTag": "WOOD",
-  "SizeTag": "SMALL",
+  "FloorTag": "SLAB",
+  "RoofTag": "FLAT",
+  "Attic": false,
   "WindowSquare": 0,
   "AuroraPower": 625,
-  "AirChangesPerHour": 1
+  "AirChangesPerHour": 3
 }

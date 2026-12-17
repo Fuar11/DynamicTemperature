@@ -1,0 +1,12 @@
+{
+  "Name": "LighthouseKeeperCabin",
+  "Width": 8.4,
+  "Length": 6.5,
+  "WallHeight": 1.3,
+  "RoofHeight": 3,
+  "MaterialTag": "WOOD",
+  "FloorTag": "SLAB",
+  "RoofTag": "GABLE",
+  "Attic": false,
+  "WindowSquare": 2.5
+}

@@ -1,6 +1,12 @@
 {
-	"Name": "WoodCabinB",
-	"MaterialTag": "WOOD",
-	"SizeTag": "SMALL",
-	"WindowSquare": 4
+  "Name": "WoodCabinB",
+  "Width": 6,
+  "Length": 6,
+  "WallHeight": 2.5,
+  "RoofHeight": 0,
+  "MaterialTag": "WOOD",
+  "FloorTag": "SLAB",
+  "RoofTag": "FLAT",
+  "Attic": false,
+  "WindowSquare": 4
 }

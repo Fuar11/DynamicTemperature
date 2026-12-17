@@ -1,8 +1,14 @@
 {
   "Name": "HuntingLodgeA",
+  "Width": 20,
+  "Length": 10,
+  "WallHeight": 4.8,
+  "RoofHeight": 4.6,
   "MaterialTag": "WOOD",
-  "SizeTag": "LARGE",
-  "WindowSquare": 8,
+  "FloorTag": "SLAB",
+  "RoofTag": "GABLE",
+  "Attic": false,
+  "WindowSquare": 31.8,
   "AuroraPower": 550,
   "AuroraHeaterPower": 300
 }

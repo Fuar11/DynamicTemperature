@@ -1,7 +1,13 @@
 {
   "Name": "ChurchC",
+  "Width": 8.1,
+  "Length": 7.1,
+  "WallHeight": 3.37,
+  "RoofHeight": 3.32,
   "MaterialTag": "BRICK",
-  "SizeTag": "SMALL",
-  "WindowSquare": 8,
+  "FloorTag": "SLAB",
+  "RoofTag": "GABLE",
+  "Attic": true,
+  "WindowSquare": 14.24,
   "AuroraPower": 100
 }

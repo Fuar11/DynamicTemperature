@@ -1,8 +1,14 @@
 {
   "Name": "CoastalHouseA",
+  "Width": 7.5,
+  "Length": 11.23,
+  "WallHeight": 1.4,
+  "RoofHeight": 1.6,
   "MaterialTag": "WOOD",
-  "SizeTag": "MEDIUM",
-  "WindowSquare": 4,
+  "FloorTag": "SLAB",
+  "RoofTag": "GABLE",
+  "Attic": false,
+  "WindowSquare": 4.2,
   "AuroraPower": 840,
   "AuroraHeaterPower": 400
 }

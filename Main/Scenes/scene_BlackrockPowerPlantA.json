@@ -1,8 +1,14 @@
 {
-	"Name": "BlackrockPowerPlantA",
-	"MaterialTag": "BRICK",
-	"SizeTag": "LARGE",
-	"WindowSquare": 17,
-	"AuroraPower": 8000,
-	"AuroraHeaterPower": 14000
+  "Name": "BlackrockPowerPlantA",
+  "Width": 16.5,
+  "Length": 21.1,
+  "WallHeight": 13.5,
+  "RoofHeight": 0,
+  "MaterialTag": "BRICK",
+  "FloorTag": "RAISED",
+  "RoofTag": "FLAT",
+  "Attic": false,
+  "WindowSquare": 50,
+  "AuroraPower": 8000,
+  "AuroraHeaterPower": 14000
 }

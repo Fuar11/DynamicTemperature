@@ -1,7 +1,13 @@
 {
   "Name": "BunkerC",
+  "Width": 18,
+  "Length": 18,
+  "WallHeight": 2,
+  "RoofHeight": 0,
   "MaterialTag": "CONCRETE",
-  "SizeTag": "LARGE",
+  "FloorTag": "UNDERGROUND",
+  "RoofTag": "BUNKER",
+  "Attic": false,
   "WindowSquare": 0,
   "AuroraPower": 850,
   "AuroraHeaterPower": 5000

@@ -1,7 +1,13 @@
 {
   "Name": "LighthouseA",
-  "SizeTag": "MEDIUM",
+  "Width": 5,
+  "Length": 5,
+  "WallHeight": 13,
+  "RoofHeight": 0,
   "MaterialTag": "BRICK",
-  "WindowSquare": 10,
+  "FloorTag": "SLAB",
+  "RoofTag": "FLAT",
+  "Attic": false,
+  "WindowSquare": 11,
   "AuroraPower": 300
 }

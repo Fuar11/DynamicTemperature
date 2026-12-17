@@ -1,8 +1,14 @@
 {
   "Name": "CommunityHallA",
+  "Width": 20,
+  "Length": 30,
+  "WallHeight": 2.45,
+  "RoofHeight": 3.6,
   "MaterialTag": "CONCRETE",
-  "SizeTag": "LARGE",
-  "WindowSquare": 12,
+  "FloorTag": "RAISED",
+  "RoofTag": "GABLE",
+  "Attic": false,
+  "WindowSquare": 32.7,
   "AuroraPower": 350,
   "AuroraHeaterPower": 500
 }

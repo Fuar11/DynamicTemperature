@@ -1,7 +1,13 @@
 {
-	"Name": "AbandonedLookout",
-	"SizeTag": "SMALL",
-	"MaterialTag": "WOOD",
-	"WindowSquare": 15,
-	"AuroraPower": 50
+  "Name": "AbandonedLookout",
+  "Width": 6,
+  "Length": 6,
+  "WallHeight": 1.2,
+  "RoofHeight": 0,
+  "MaterialTag": "WOOD",
+  "FloorTag": "RAISED",
+  "RoofTag": "HIP",
+  "Attic": true,
+  "WindowSquare": 11,
+  "AuroraPower": 50
 }

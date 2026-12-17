@@ -1,8 +1,14 @@
 {
   "Name": "IdleCampCabin",
+  "Width": 7.8,
+  "Length": 18,
+  "WallHeight": 1.8,
+  "RoofHeight": 2.38,
   "MaterialTag": "WOOD",
-  "SizeTag": "MEDIUM",
-  "WindowSquare": 8,
+  "FloorTag": "RAISED",
+  "RoofTag": "GABLE",
+  "Attic": false,
+  "WindowSquare": 21.2,
   "AuroraPower": 250,
   "AuroraHeaterPower": 500
 }

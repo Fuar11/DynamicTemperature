@@ -1,8 +1,14 @@
 {
   "Name": "MaintenanceShedB",
+  "Width": 23,
+  "Length": 36,
+  "WallHeight": 4.8,
+  "RoofHeight": 4.8,
   "MaterialTag": "WOOD",
-  "SizeTag": "HUGE",
-  "WindowSquare": 17.5,
+  "FloorTag": "SLAB",
+  "RoofTag": "GABLE",
+  "Attic": false,
+  "WindowSquare": 50,
   "AuroraPower": 4500,
   "AuroraHeaterPower": 10000
 }

@@ -1,8 +1,14 @@
 {
   "Name": "PostOfficeA",
+  "Width": 10,
+  "Length": 10,
+  "WallHeight": 2.1,
+  "RoofHeight": 0,
   "MaterialTag": "BRICK",
-  "SizeTag": "SMALL",
-  "WindowSquare": 8,
+  "FloorTag": "SLAB",
+  "RoofTag": "FLAT",
+  "Attic": false,
+  "WindowSquare": 10.5,
   "AuroraPower": 600,
   "AuroraHeaterPower": 500
 }

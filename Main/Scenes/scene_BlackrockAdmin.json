@@ -1,8 +1,14 @@
 {
-	"Name": "BlackrockAdmin",
-	"MaterialTag": "BRICK",
-	"SizeTag": "MEDIUM",
-	"WindowSquare": 14,
-	"AuroraPower": 420,
-	"AirChangesPerHour": 2
+  "Name": "BlackrockAdmin",
+  "Width": 9,
+  "Length": 14,
+  "WallHeight": 1.67,
+  "RoofHeight": 0,
+  "MaterialTag": "BRICK",
+  "FloorTag": "RAISED",
+  "RoofTag": "FLAT",
+  "Attic": false,
+  "WindowSquare": 26.4,
+  "AuroraPower": 420,
+  "AirChangesPerHour": 2
 }

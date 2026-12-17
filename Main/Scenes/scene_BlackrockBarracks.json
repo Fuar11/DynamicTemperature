@@ -1,8 +1,13 @@
 {
-	"Name": "BlackrockBarracks",
-	"MaterialTag": "BRICK",
-	"SizeTag": "MEDIUM",
-	"WindowSquare": 8,
-	"AuroraPower": 260,
-	"AirChangesPerHour": 1.5
+  "Name": "BlackrockBarracks",
+  "Width": 10,
+  "Length": 17,
+  "WallHeight": 1.7,
+  "RoofHeight": 0,
+  "MaterialTag": "BRICK",
+  "FloorTag": "SLAB",
+  "RoofTag": "FLAT",
+  "Attic": false,
+  "WindowSquare": 4.5,
+  "AuroraPower": 260
 }

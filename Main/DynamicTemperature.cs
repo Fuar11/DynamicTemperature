@@ -21,6 +21,10 @@ namespace DynamicTemperature
         public static readonly string MODS_FOLDER_PATH = Path.Combine(MelonEnvironment.ModsDirectory, "DynamicTemperature");
         public static Dictionary<GameObject, string> fires = new Dictionary<GameObject, string>();
         public static Dictionary<string, string> indoorSpaces = new Dictionary<string, string>(); //no loading screens
+
+        // Spaces whose name contains any of these (case-insensitive) never get a sim: they're too big or too open
+        // to hold warmth, so they just sit at the inside temperature (outdoor, no wind chill).
+        public static readonly string[] excludedSpaceKeywords = { "cave", "mine", "tunnel" };
         internal static SaveManager saveManager = new SaveManager();
         internal static Settings settings = new Settings();
 
@@ -29,6 +33,11 @@ namespace DynamicTemperature
             //settings.AddToModSettings("DynamicTemperature");
             LoadIndoorSpaces();
 			MelonLogger.Msg("DynamicTemperature loaded!");
+        }
+
+        public override void OnUpdate()
+        {
+            MeasureTool.Update();
         }
 
         public override void OnSceneWasInitialized(int buildIndex, string sceneName)
@@ -95,7 +104,7 @@ namespace DynamicTemperature
             }
 
             profile.Model = new BuildingModel(profile);
-            MelonLogger.Msg(profile.Model.Describe());
+            MelonLogger.Msg(profile.Model.toString());
             return profile;
         }
 
@@ -178,6 +187,13 @@ namespace DynamicTemperature
         public static string FindIndoorSpaceByGUID(string GUID)
         {
             return DynamicTemperature.indoorSpaces.GetValueOrDefault(GUID);
+        }
+
+        public static bool IsExcludedSpace(string spaceName)
+        {
+            string name = indoorSpaces.GetValueOrDefault(spaceName) ?? spaceName;
+            string nameLower = name.ToLowerInvariant();
+            return excludedSpaceKeywords.Any(keyword => nameLower.Contains(keyword));
         }
     }
 }

@@ -1,7 +1,13 @@
 {
   "Name": "CanneryWarehouse",
+  "Width": 9,
+  "Length": 21.5,
+  "WallHeight": 11,
+  "RoofHeight": 3,
   "MaterialTag": "WOOD",
-  "SizeTag": "LARGE",
+  "FloorTag": "SLAB",
+  "RoofTag": "GABLE",
+  "Attic": false,
   "WindowSquare": 0,
   "AuroraPower": 650,
   "AirChangesPerHour": 9

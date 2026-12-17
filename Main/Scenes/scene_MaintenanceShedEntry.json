@@ -1,8 +1,15 @@
 {
   "Name": "MaintenanceShedEntry",
+  "Width": 9,
+  "Length": 11,
+  "WallHeight": 3.8,
+  "RoofHeight": 2.8,
   "MaterialTag": "WOOD",
-  "SizeTag": "SMALL",
+  "FloorTag": "SLAB",
+  "RoofTag": "GABLE",
+  "Attic": false,
   "WindowSquare": 0,
   "AuroraPower": 500,
-  "AuroraHeaterPower": 150
+  "AuroraHeaterPower": 150,
+  "AirChangesPerHour": 8
 }

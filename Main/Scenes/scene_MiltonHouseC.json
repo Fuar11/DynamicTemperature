@@ -1,8 +1,14 @@
 {
   "Name": "MiltonHouseC",
+  "Width": 10.6,
+  "Length": 15,
+  "WallHeight": 1.5,
+  "RoofHeight": 2.63,
   "MaterialTag": "WOOD",
-  "SizeTag": "MEDIUM",
-  "WindowSquare": 4,
+  "FloorTag": "SLAB",
+  "RoofTag": "GABLE",
+  "Attic": false,
+  "WindowSquare": 4.2,
   "AuroraPower": 775,
   "AuroraHeaterPower": 250
 }

@@ -1,8 +1,14 @@
 {
   "Name": "BankA",
+  "Width": 16,
+  "Length": 12,
+  "WallHeight": 2.2,
+  "RoofHeight": 0.5,
   "MaterialTag": "BRICK",
-  "SizeTag": "MEDIUM",
-  "WindowSquare": 10,
+  "FloorTag": "SLAB",
+  "RoofTag": "FLAT",
+  "Attic": false,
+  "WindowSquare": 11.5,
   "AuroraPower": 2150,
   "AuroraHeaterPower": 1200,
   "AirChangesPerHour": 4

@@ -1,8 +1,14 @@
 {
   "Name": "RadarBuilding",
+  "Width": 8,
+  "Length": 12.3,
+  "WallHeight": 2.1,
+  "RoofHeight": 0,
   "MaterialTag": "ALUMINIUM",
-  "SizeTag": "MEDIUM",
-  "WindowSquare": 10,
+  "FloorTag": "SLAB",
+  "RoofTag": "GABLE",
+  "Attic": true,
+  "WindowSquare": 7.5,
   "AuroraPower": 7000,
   "AuroraHeaterPower": 500
 }

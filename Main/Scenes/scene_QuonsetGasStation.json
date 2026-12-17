@@ -1,8 +1,14 @@
 {
   "Name": "QuonsetGasStation",
+  "Width": 18,
+  "Length": 15,
+  "WallHeight": 0,
+  "RoofHeight": 3.71,
   "MaterialTag": "ALUMINIUM",
-  "SizeTag": "MEDIUM",
-  "WindowSquare": 8,
+  "FloorTag": "SLAB",
+  "RoofTag": "QUONSET",
+  "Attic": false,
+  "WindowSquare": 9,
   "AuroraPower": 1400,
   "AuroraHeaterPower": 1200
 }

@@ -1,7 +1,13 @@
 {
   "Name": "StoneChurch",
-  "SizeTag": "LARGE",
+  "Width": 21,
+  "Length": 13,
+  "WallHeight": 5.5,
+  "RoofHeight": 10,
   "MaterialTag": "BRICK",
+  "FloorTag": "SLAB",
+  "RoofTag": "GABLE",
+  "Attic": false,
   "WindowSquare": 0,
   "Thickness": 1,
   "AirChangesPerHour": 15

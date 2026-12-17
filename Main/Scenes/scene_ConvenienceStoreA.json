@@ -1,8 +1,14 @@
 {
   "Name": "ConvenienceStoreA",
-  "MaterialTag": "WOOD",
-  "SizeTag": "MEDIUM",
-  "WindowSquare": 12,
+  "Width": 8.5,
+  "Length": 20,
+  "WallHeight": 2,
+  "RoofHeight": 0,
+  "MaterialTag": "CONCRETE",
+  "FloorTag": "SLAB",
+  "RoofTag": "FLAT",
+  "Attic": true,
+  "WindowSquare": 12.5,
   "AuroraPower": 4000,
   "AuroraHeaterPower": 1100
 }

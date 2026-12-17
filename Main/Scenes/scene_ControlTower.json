@@ -1,8 +1,14 @@
 {
   "Name": "ControlTower",
+  "Width": 15.5,
+  "Length": 11.2,
+  "WallHeight": 3.13,
+  "RoofHeight": 0,
   "MaterialTag": "CONCRETE",
-  "SizeTag": "MEDIUM",
-  "WindowSquare": 20,
+  "FloorTag": "SLAB",
+  "RoofTag": "FLAT",
+  "Attic": false,
+  "WindowSquare": 51.8,
   "AuroraPower": 2150,
   "AuroraHeaterPower": 4500
 }

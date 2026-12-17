@@ -1,8 +1,14 @@
 {
-	"Name": "MiltonTrailerB",
-	"MaterialTag": "WOOD",
-	"SizeTag": "SMALL",
-	"WindowSquare": 3,
-	"AuroraPower": 250,
-	"AuroraHeaterPower": 150
+  "Name": "MiltonTrailerB",
+  "Width": 14,
+  "Length": 4,
+  "WallHeight": 2,
+  "RoofHeight": 0,
+  "MaterialTag": "WOOD",
+  "FloorTag": "SLAB",
+  "RoofTag": "FLAT",
+  "Attic": false,
+  "WindowSquare": 2.5,
+  "AuroraPower": 250,
+  "AuroraHeaterPower": 150
 }

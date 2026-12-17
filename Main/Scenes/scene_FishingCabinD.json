@@ -1,7 +1,13 @@
 {
   "Name": "FishingCabinD",
+  "Width": 7,
+  "Length": 5,
+  "WallHeight": 1.5,
+  "RoofHeight": 1.8,
   "MaterialTag": "WOOD",
-  "SizeTag": "SMALL",
+  "FloorTag": "SLAB",
+  "RoofTag": "GABLE",
+  "Attic": false,
   "WindowSquare": 4,
   "AuroraPower": 200
 }

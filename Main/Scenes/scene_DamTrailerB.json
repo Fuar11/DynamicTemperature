@@ -1,7 +1,13 @@
 ﻿{
-	"Name": "DamTrailerB",
-	"SizeTag": "SMALL",
-	"MaterialTag": "WOOD",
-	"WindowSquare": 3,
-	"AuroraPower": 250
+  "Name": "DamTrailerB",
+  "Width": 14,
+  "Length": 4,
+  "WallHeight": 2,
+  "RoofHeight": 0,
+  "MaterialTag": "WOOD",
+  "FloorTag": "SLAB",
+  "RoofTag": "FLAT",
+  "Attic": false,
+  "WindowSquare": 2.5,
+  "AuroraPower": 250
 }

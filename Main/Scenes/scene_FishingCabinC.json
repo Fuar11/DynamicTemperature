@@ -1,6 +1,12 @@
 {
   "Name": "FishingCabinC",
+  "Width": 7,
+  "Length": 5,
+  "WallHeight": 1.5,
+  "RoofHeight": 1.8,
   "MaterialTag": "WOOD",
-  "SizeTag": "SMALL",
-  "WindowSquare": 4
+  "FloorTag": "SLAB",
+  "RoofTag": "GABLE",
+  "Attic": false,
+  "WindowSquare": 3
 }

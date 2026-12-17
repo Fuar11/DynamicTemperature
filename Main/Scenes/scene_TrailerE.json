@@ -1,7 +1,13 @@
 {
-	"Name": "TrailerE",
-	"MaterialTag": "WOOD",
-	"SizeTag": "SMALL",
-	"WindowSquare": 3,
-	"AuroraPower": 280
+  "Name": "TrailerE",
+  "Width": 4.1,
+  "Length": 14,
+  "WallHeight": 1.9,
+  "RoofHeight": 0,
+  "MaterialTag": "WOOD",
+  "FloorTag": "SLAB",
+  "RoofTag": "FLAT",
+  "Attic": false,
+  "WindowSquare": 3.6,
+  "AuroraPower": 280
 }

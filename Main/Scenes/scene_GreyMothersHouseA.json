@@ -1,8 +1,14 @@
 {
   "Name": "GreyMothersHouseA",
+  "Width": 14,
+  "Length": 9,
+  "WallHeight": 3.88,
+  "RoofHeight": 0,
   "MaterialTag": "WOOD",
-  "SizeTag": "MEDIUM",
-  "WindowSquare": 8,
+  "FloorTag": "SLAB",
+  "RoofTag": "GABLE",
+  "Attic": true,
+  "WindowSquare": 8.5,
   "AuroraPower": 625,
   "AuroraHeaterPower": 300
 }

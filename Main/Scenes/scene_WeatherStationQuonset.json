@@ -1,8 +1,14 @@
 {
   "Name": "WeatherStationQuonset",
+  "Width": 9.5,
+  "Length": 10.5,
+  "WallHeight": 0,
+  "RoofHeight": 3.8,
   "MaterialTag": "ALUMINIUM",
-  "SizeTag": "SMALL",
+  "FloorTag": "SLAB",
+  "RoofTag": "QUONSET",
+  "Attic": false,
   "WindowSquare": 0,
   "AuroraPower": 320,
-  "AirChangesPerHour": 8
+  "AirChangesPerHour": 6
 }

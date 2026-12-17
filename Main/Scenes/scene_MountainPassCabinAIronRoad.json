@@ -1,0 +1,12 @@
+{
+  "Name": "MountainPassCabinAIronRoad",
+  "Width": 8,
+  "Length": 8,
+  "WallHeight": 1.2,
+  "RoofHeight": 1.8,
+  "MaterialTag": "WOOD",
+  "FloorTag": "RAISED",
+  "RoofTag": "GABLE",
+  "Attic": false,
+  "WindowSquare": 3.2
+}

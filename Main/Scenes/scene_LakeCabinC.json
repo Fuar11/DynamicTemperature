@@ -1,7 +1,13 @@
 {
-	"Name": "LakeCabinC",
-	"MaterialTag": "WOOD",
-	"SizeTag": "SMALL",
-	"WindowSquare": 3,
-	"AuroraPower": 270
+  "Name": "LakeCabinC",
+  "Width": 7,
+  "Length": 5,
+  "WallHeight": 1.5,
+  "RoofHeight": 2.1,
+  "MaterialTag": "WOOD",
+  "FloorTag": "SLAB",
+  "RoofTag": "GABLE",
+  "Attic": false,
+  "WindowSquare": 3,
+  "AuroraPower": 270
 }

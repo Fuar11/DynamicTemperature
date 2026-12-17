@@ -1,6 +1,12 @@
 {
   "Name": "MindfulCabin",
+  "Width": 6,
+  "Length": 6,
+  "WallHeight": 1.6,
+  "RoofHeight": 3.8,
   "MaterialTag": "WOOD",
-  "SizeTag": "SMALL",
-  "WindowSquare": 6
+  "FloorTag": "RAISED",
+  "RoofTag": "GABLE",
+  "Attic": false,
+  "WindowSquare": 8.28
 }

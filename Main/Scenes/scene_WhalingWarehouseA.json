@@ -1,9 +1,15 @@
 {
   "Name": "WhalingWarehouseA",
+  "Width": 48,
+  "Length": 22,
+  "WallHeight": 13.5,
+  "RoofHeight": 6,
   "MaterialTag": "ALUMINIUM",
-  "SizeTag": "HUGE",
-  "AirChangesPerHour": 2,
-  "WindowSquare": 16,
+  "FloorTag": "SLAB",
+  "RoofTag": "GABLE",
+  "Attic": false,
+  "AirChangesPerHour": 5,
+  "WindowSquare": 88,
   "AuroraPower": 5000,
   "AuroraHeaterPower": 12000
 }

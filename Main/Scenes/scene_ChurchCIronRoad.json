@@ -1,0 +1,12 @@
+{
+  "Name": "ChurchCIronRoad",
+  "Width": 8.1,
+  "Length": 7.1,
+  "WallHeight": 3.37,
+  "RoofHeight": 3.32,
+  "MaterialTag": "WOOD",
+  "FloorTag": "SLAB",
+  "RoofTag": "GABLE",
+  "Attic": true,
+  "WindowSquare": 14.24
+}

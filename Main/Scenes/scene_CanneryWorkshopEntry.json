@@ -1,7 +1,13 @@
 {
   "Name": "CanneryWorkshopEntry",
+  "Width": 9,
+  "Length": 11,
+  "WallHeight": 5.5,
+  "RoofHeight": 2.5,
   "MaterialTag": "WOOD",
-  "SizeTag": "SMALL",
+  "FloorTag": "SLAB",
+  "RoofTag": "GABLE",
+  "Attic": false,
   "WindowSquare": 0,
   "AuroraPower": 250,
   "AirChangesPerHour": 7

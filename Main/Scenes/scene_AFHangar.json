@@ -1,8 +1,14 @@
 {
   "Name": "AFHangar",
-  "MaterialTag": "STEEL",
-  "SizeTag": "HUGE",
-  "WindowSquare": 15,
+  "Width": 54,
+  "Length": 38,
+  "WallHeight": 12,
+  "RoofHeight": 0.2,
+  "MaterialTag": "WOOD",
+  "FloorTag": "SLAB",
+  "RoofTag": "GABLE",
+  "Attic": false,
+  "WindowSquare": 129.64,
   "AuroraPower": 12000,
   "AuroraHeaterPower": 10000
 }

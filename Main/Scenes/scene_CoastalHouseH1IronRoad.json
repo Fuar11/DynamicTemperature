@@ -1,0 +1,12 @@
+{
+  "Name": "CoastalHouseH",
+  "Width": 8,
+  "Length": 7.5,
+  "WallHeight": 1.5,
+  "RoofHeight": 2.5,
+  "MaterialTag": "WOOD",
+  "FloorTag": "SLAB",
+  "RoofTag": "GABLE",
+  "Attic": false,
+  "WindowSquare": 5.6
+}

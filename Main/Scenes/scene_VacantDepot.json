@@ -1,7 +1,13 @@
 {
   "Name": "VacantDepot",
+  "Width": 10.7,
+  "Length": 6.3,
+  "WallHeight": 1.82,
+  "RoofHeight": 0,
   "MaterialTag": "WOOD",
-  "SizeTag": "SMALL",
-  "WindowSquare": 8,
+  "FloorTag": "SLAB",
+  "RoofTag": "GABLE",
+  "Attic": true,
+  "WindowSquare": 9.6,
   "AuroraPower": 500
 }

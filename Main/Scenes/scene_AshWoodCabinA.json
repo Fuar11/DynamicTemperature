@@ -1,6 +1,12 @@
 {
-	"Name": "AshWoodCabinA",
-	"MaterialTag": "WOOD",
-	"SizeTag": "SMALL",
-	"WindowSquare": 3
+  "Name": "AshWoodCabinA",
+  "Width": 4,
+  "Length": 8,
+  "WallHeight": 1.4,
+  "RoofHeight": 1.8,
+  "MaterialTag": "WOOD",
+  "FloorTag": "SLAB",
+  "RoofTag": "GABLE",
+  "Attic": false,
+  "WindowSquare": 3
 }

@@ -1,7 +1,13 @@
 ﻿{
-	"Name": "89e3f5aa-fbdf-4805-8a6f-d4bc58b0e53c",
-	"SizeTag": "SMALL",
-	"MaterialTag": "WOOD",
-	"WindowSquare": 15,
-	"AuroraPower": 120
+  "Name": "89e3f5aa-fbdf-4805-8a6f-d4bc58b0e53c",
+  "Width": 6,
+  "Length": 6,
+  "WallHeight": 2.5,
+  "RoofHeight": 0,
+  "MaterialTag": "WOOD",
+  "FloorTag": "SLAB",
+  "RoofTag": "FLAT",
+  "Attic": false,
+  "WindowSquare": 15,
+  "AuroraPower": 120
 }

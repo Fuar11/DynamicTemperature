@@ -1,6 +1,12 @@
 {
-	"Name": "SafeHouseA",
-	"SizeTag": "SMALL",
-	"MaterialTag": "WOOD",
-	"WindowSquare": 3
+  "Name": "SafeHouseA",
+  "Width": 10,
+  "Length": 4.8,
+  "WallHeight": 1.9,
+  "RoofHeight": 3.2,
+  "MaterialTag": "WOOD",
+  "FloorTag": "RAISED",
+  "RoofTag": "GABLE",
+  "Attic": false,
+  "WindowSquare": 3.25
 }

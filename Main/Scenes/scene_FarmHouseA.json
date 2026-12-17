@@ -1,8 +1,14 @@
 {
   "Name": "FarmHouseA",
+  "Width": 12,
+  "Length": 12,
+  "WallHeight": 3,
+  "RoofHeight": 2.6,
   "MaterialTag": "WOOD",
-  "SizeTag": "LARGE",
-  "WindowSquare": 12,
+  "FloorTag": "SLAB",
+  "RoofTag": "GABLE",
+  "Attic": false,
+  "WindowSquare": 10,
   "AuroraPower": 260,
   "AuroraHeaterPower": 800
 }

@@ -1,8 +1,14 @@
 {
   "Name": "RadioControlHutB",
+  "Width": 9.8,
+  "Length": 7.8,
+  "WallHeight": 2.1,
+  "RoofHeight": 0.4,
   "MaterialTag": "WOOD",
-  "SizeTag": "SMALL",
-  "WindowSquare": 3,
+  "FloorTag": "SLAB",
+  "RoofTag": "SHED",
+  "Attic": false,
+  "WindowSquare": 3.4,
   "AuroraPower": 2200,
   "AuroraHeaterPower": 1500,
   "Conductivity": 200

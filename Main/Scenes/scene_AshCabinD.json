@@ -1,7 +1,13 @@
 {
-	"Name": "AshCabinD",
-	"MaterialTag": "WOOD",
-	"SizeTag": "SMALL",
-	"WindowSquare": 3,
-	"AirChangesPerHour": 0.5
+  "Name": "AshCabinD",
+  "Width": 5,
+  "Length": 7,
+  "WallHeight": 1.2,
+  "RoofHeight": 2.1,
+  "MaterialTag": "WOOD",
+  "FloorTag": "SLAB",
+  "RoofTag": "GABLE",
+  "Attic": false,
+  "WindowSquare": 4,
+  "AirChangesPerHour": 0.5
 }

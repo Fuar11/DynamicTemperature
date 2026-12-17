@@ -1,8 +1,14 @@
 {
-	"Name": "BlackrockInteriorASurvival",
-	"MaterialTag": "CONCRETE",
-	"SizeTag": "HUGE",
-	"WindowSquare": 10,
-	"AuroraPower": 6000,
-	"AuroraHeaterPower": 17000
+  "Name": "BlackrockInteriorASurvival",
+  "Width": 80,
+  "Length": 35,
+  "WallHeight": 5,
+  "RoofHeight": 0,
+  "MaterialTag": "CONCRETE",
+  "FloorTag": "SLAB",
+  "RoofTag": "FLAT",
+  "Attic": false,
+  "WindowSquare": 10,
+  "AuroraPower": 6000,
+  "AuroraHeaterPower": 17000
 }

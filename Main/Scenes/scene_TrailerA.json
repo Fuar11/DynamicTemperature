@@ -1,7 +1,13 @@
 {
-	"Name": "TrailerA",
-	"MaterialTag": "WOOD",
-	"SizeTag": "SMALL",
-	"WindowSquare": 3,
-	"AuroraPower": 250
+  "Name": "TrailerA",
+  "Width": 4.1,
+  "Length": 14,
+  "WallHeight": 1.94,
+  "RoofHeight": 0,
+  "MaterialTag": "WOOD",
+  "FloorTag": "SLAB",
+  "RoofTag": "FLAT",
+  "Attic": false,
+  "WindowSquare": 4,
+  "AuroraPower": 250
 }

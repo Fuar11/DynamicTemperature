@@ -1,6 +1,12 @@
 {
   "Name": "DriftIslandCabin",
+  "Width": 7,
+  "Length": 10,
+  "WallHeight": 0.82,
+  "RoofHeight": 3.3,
   "MaterialTag": "WOOD",
-  "SizeTag": "SMALL",
-  "WindowSquare": 8
+  "FloorTag": "RAISED",
+  "RoofTag": "GABLE",
+  "Attic": false,
+  "WindowSquare": 5.7
 }

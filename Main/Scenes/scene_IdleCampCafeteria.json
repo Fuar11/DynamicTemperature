@@ -1,7 +1,13 @@
 {
   "Name": "IdleCampCafeteria",
+  "Width": 13,
+  "Length": 11,
+  "WallHeight": 1.5,
+  "RoofHeight": 2.1,
   "MaterialTag": "WOOD",
-  "SizeTag": "MEDIUM",
-  "WindowSquare": 8,
+  "FloorTag": "RAISED",
+  "RoofTag": "GABLE",
+  "Attic": false,
+  "WindowSquare": 21,
   "AuroraPower": 950
 }

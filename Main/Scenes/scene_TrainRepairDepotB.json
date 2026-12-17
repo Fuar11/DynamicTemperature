@@ -1,0 +1,13 @@
+{
+  "Name": "TrainRepairDepotB",
+  "Width": 26,
+  "Length": 28,
+  "WallHeight": 7,
+  "RoofHeight": 4,
+  "MaterialTag": "WOOD",
+  "FloorTag": "SLAB",
+  "RoofTag": "GABLE",
+  "Attic": false,
+  "WindowSquare": 50.3,
+  "AuroraPower": 125
+}

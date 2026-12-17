@@ -1,7 +1,13 @@
 {
   "Name": "MiltonHouseH1",
+  "Width": 8,
+  "Length": 7.5,
+  "WallHeight": 1.5,
+  "RoofHeight": 2.5,
   "MaterialTag": "WOOD",
-  "SizeTag": "SMALL",
-  "WindowSquare": 4,
+  "FloorTag": "SLAB",
+  "RoofTag": "GABLE",
+  "Attic": false,
+  "WindowSquare": 5.6,
   "AuroraPower": 70
 }

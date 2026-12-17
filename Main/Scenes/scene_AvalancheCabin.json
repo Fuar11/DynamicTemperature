@@ -1,6 +1,12 @@
 {
   "Name": "AvalancheCabin",
+  "Width": 4.3,
+  "Length": 4.1,
+  "WallHeight": 0.4,
+  "RoofHeight": 3.6,
   "MaterialTag": "WOOD",
-  "SizeTag": "SMALL",
-  "WindowSquare": 2
+  "FloorTag": "RAISED",
+  "RoofTag": "AFRAME",
+  "Attic": false,
+  "WindowSquare": 0.72
 }

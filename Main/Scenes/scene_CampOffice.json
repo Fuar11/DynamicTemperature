@@ -1,7 +1,13 @@
 ﻿{
-	"Name": "CampOffice",
-	"SizeTag": "MEDIUM",
-	"MaterialTag": "WOOD",
-	"WindowSquare": 6.8,
-	"AuroraPower": 720
+  "Name": "CampOffice",
+  "Width": 12.3,
+  "Length": 7.4,
+  "WallHeight": 6.5,
+  "RoofHeight": 2.6,
+  "MaterialTag": "WOOD",
+  "FloorTag": "RAISED",
+  "RoofTag": "GABLE",
+  "Attic": false,
+  "WindowSquare": 6.8,
+  "AuroraPower": 720
 }

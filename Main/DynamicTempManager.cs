@@ -35,6 +35,9 @@ namespace DynamicTemperature
 
             foreach (KeyValuePair<string, DynamicTempSimProxy> trackedSpace in dataToLoad.TrackedSpaces)
             {
+                // Saves from before a space was excluded can still contain its sim; drop it.
+                if (DynamicTemperature.IsExcludedSpace(trackedSpace.Key)) continue;
+
                 GameObject go = new GameObject(trackedSpace.Key);
                 go.transform.parent = Instance.transform;
 
@@ -47,7 +50,7 @@ namespace DynamicTemperature
 
             foreach (KeyValuePair<string, string> registeredFire in dataToLoad.RegisteredFires)
             {
-                if (TrackedSpaces[registeredFire.Value]) RegisteredHeaters.Add(
+                if (TrackedSpaces.ContainsKey(registeredFire.Value) && TrackedSpaces[registeredFire.Value]) RegisteredHeaters.Add(
                     registeredFire.Key,
                     TrackedSpaces[registeredFire.Value].GetComponent<DynamicTempSim>()
                 );
@@ -358,6 +361,7 @@ namespace DynamicTemperature
         public DynamicTempSim? CreateNewSpace()
         {
             if (CurrentSpace is null) return null;
+            if (DynamicTemperature.IsExcludedSpace(CurrentSpace)) return null;
 
             GameObject go = new GameObject();
             go.name = CurrentSpace;
@@ -401,6 +405,7 @@ namespace DynamicTemperature
             if (ww is null)
             {
                 ww = CreateNewSpace();
+                if (ww is null) return;  // excluded space
             }
             string id = GetFireId(fire.gameObject);
             if (!RegisteredHeaters.ContainsKey(id)) RegisteredHeaters[id] = ww!;
@@ -413,6 +418,7 @@ namespace DynamicTemperature
             if (ww is null)
             {
                 ww = CreateNewSpace();
+                if (ww is null) return;  // excluded space
             }
             string id = GetGearItemId(heater);
             if (!RegisteredHeaters.ContainsKey(id)) RegisteredHeaters[id] = ww!;

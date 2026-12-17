@@ -1,7 +1,13 @@
 {
   "Name": "BricklayersRetreat",
+  "Width": 7.2,
+  "Length": 5.3,
+  "WallHeight": 1,
+  "RoofHeight": 1.5,
   "MaterialTag": "BRICK",
-  "SizeTag": "SMALL",
+  "FloorTag": "SLAB",
+  "RoofTag": "GABLE",
+  "Attic": false,
   "WindowSquare": 0,
   "AirChangesPerHour": 8
 }

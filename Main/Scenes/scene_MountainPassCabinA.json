@@ -1,7 +1,13 @@
 {
-	"Name": "MountainPassCabinA",
-	"MaterialTag": "WOOD",
-	"SizeTag": "SMALL",
-	"WindowSquare": 4,
-	"AuroraPower": 415
+  "Name": "MountainPassCabinA",
+  "Width": 8,
+  "Length": 8,
+  "WallHeight": 1.2,
+  "RoofHeight": 1.8,
+  "MaterialTag": "WOOD",
+  "FloorTag": "RAISED",
+  "RoofTag": "GABLE",
+  "Attic": false,
+  "WindowSquare": 3.2,
+  "AuroraPower": 415
 }

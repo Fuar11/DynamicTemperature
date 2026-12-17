@@ -1,8 +1,15 @@
 {
-	"Name": "Dam",
-	"MaterialTag": "CONCRETE",
-	"SizeTag": "HUGE",
-	"WindowSquare": 15,
-	"AuroraPower": 12000,
-	"AuroraHeaterPower": 20000
+  "Name": "Dam",
+  "Width": 50,
+  "Length": 50,
+  "WallHeight": 11,
+  "RoofHeight": 0,
+  "MaterialTag": "CONCRETE",
+  "FloorTag": "SLAB",
+  "RoofTag": "FLAT",
+  "Attic": true,
+  "WindowSquare": 76,
+  "AuroraPower": 12000,
+  "AuroraHeaterPower": 20000,
+  "AirChangesPerHour": 1.5
 }

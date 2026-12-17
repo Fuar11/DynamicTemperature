@@ -1,8 +1,14 @@
 {
-	"Name": "CanneryTrailerA",
-	"MaterialTag": "WOOD",
-	"SizeTag": "SMALL",
-	"WindowSquare": 3,
-	"AuroraPower": 550,
-	"AuroraHeaterPower": 250
+  "Name": "CanneryTrailerA",
+  "Width": 14,
+  "Length": 4,
+  "WallHeight": 2,
+  "RoofHeight": 0,
+  "MaterialTag": "WOOD",
+  "FloorTag": "SLAB",
+  "RoofTag": "FLAT",
+  "Attic": false,
+  "WindowSquare": 3.8,
+  "AuroraPower": 550,
+  "AuroraHeaterPower": 250
 }

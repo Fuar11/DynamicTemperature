@@ -1,7 +1,13 @@
 {
-	"Name": "BlackrockGuardhouse",
-	"MaterialTag": "BRICK",
-	"SizeTag": "SMALL",
-	"WindowSquare": 1,
-	"AuroraPower": 190
+  "Name": "BlackrockGuardhouse",
+  "Width": 2.7,
+  "Length": 7,
+  "WallHeight": 5,
+  "RoofHeight": 0,
+  "MaterialTag": "BRICK",
+  "FloorTag": "SLAB",
+  "RoofTag": "FLAT",
+  "Attic": false,
+  "WindowSquare": 2.1,
+  "AuroraPower": 190
 }

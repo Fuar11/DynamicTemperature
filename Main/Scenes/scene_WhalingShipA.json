@@ -1,8 +1,14 @@
 {
   "Name": "WhalingShipA",
+  "Width": 12,
+  "Length": 38,
+  "WallHeight": 2.2,
+  "RoofHeight": 0,
   "MaterialTag": "STEEL",
-  "SizeTag": "LARGE",
-  "WindowSquare": 2,
+  "FloorTag": "RAISED",
+  "RoofTag": "FLAT",
+  "Attic": false,
+  "WindowSquare": 1,
   "AirChangesPerHour": 5,
   "AuroraPower": 500,
   "AuroraHeaterPower": 350

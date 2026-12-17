@@ -1,7 +1,14 @@
 {
-	"Name": "BlackrockInfirmiary",
-	"MaterialTag": "BRICK",
-	"SizeTag": "MEDIUM",
-	"WindowSquare": 8,
-	"AuroraPower": 290
+  "Name": "BlackrockInfirmiary",
+  "Width": 8.3,
+  "Length": 17,
+  "WallHeight": 1.4,
+  "RoofHeight": 0,
+  "MaterialTag": "BRICK",
+  "FloorTag": "RAISED",
+  "RoofTag": "FLAT",
+  "Attic": false,
+  "WindowSquare": 6.8,
+  "AuroraPower": 290,
+  "AirChangesPerHour": 1.5
 }

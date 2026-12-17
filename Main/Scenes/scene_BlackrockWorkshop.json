@@ -1,8 +1,14 @@
 {
-	"Name": "BlackrockWorkshop",
-	"MaterialTag": "BRICK",
-	"SizeTag": "SMALL",
-	"WindowSquare": 3.5,
-	"AuroraPower": 1400,
-	"AuroraHeaterPower": 5000
+  "Name": "BlackrockWorkshop",
+  "Width": 11.2,
+  "Length": 9.2,
+  "WallHeight": 3,
+  "RoofHeight": 0,
+  "MaterialTag": "BRICK",
+  "FloorTag": "SLAB",
+  "RoofTag": "FLAT",
+  "Attic": false,
+  "WindowSquare": 3.5,
+  "AuroraPower": 1400,
+  "AuroraHeaterPower": 5000
 }

@@ -1,9 +1,15 @@
 {
-	"Name": "PrepperCacheA",
-	"MaterialTag": "BRICK",
-	"SizeTag": "SMALL",
-	"WindowSquare": 0,
-	"DeltaTemperature": 2,
-	"AuroraPower": 250,
-	"AuroraHeaterPower": 1000
+  "Name": "PrepperCacheA",
+  "Width": 4.3,
+  "Length": 8.3,
+  "WallHeight": 2.1,
+  "RoofHeight": 0,
+  "MaterialTag": "BRICK",
+  "FloorTag": "UNDERGROUND",
+  "RoofTag": "BUNKER",
+  "Attic": false,
+  "WindowSquare": 0,
+  "DeltaTemperature": 2,
+  "AuroraPower": 250,
+  "AuroraHeaterPower": 1000
 }

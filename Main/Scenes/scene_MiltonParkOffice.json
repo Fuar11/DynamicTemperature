@@ -1,8 +1,14 @@
 {
   "Name": "MiltonParkOffice",
+  "Width": 6,
+  "Length": 8,
+  "WallHeight": 1.7,
+  "RoofHeight": 0,
   "MaterialTag": "WOOD",
-  "SizeTag": "SMALL",
-  "WindowSquare": 0,
+  "FloorTag": "SLAB",
+  "RoofTag": "GABLE",
+  "Attic": true,
+  "WindowSquare": 12,
   "AuroraPower": 320,
   "AirChangesPerHour": 7
 }

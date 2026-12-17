@@ -1,8 +1,14 @@
 {
   "Name": "RuralStoreA",
+  "Width": 6.3,
+  "Length": 12.5,
+  "WallHeight": 1.8,
+  "RoofHeight": 0,
   "MaterialTag": "WOOD",
-  "SizeTag": "SMALL",
-  "WindowSquare": 12,
+  "FloorTag": "SLAB",
+  "RoofTag": "HIP",
+  "Attic": true,
+  "WindowSquare": 4.86,
   "AuroraPower": 750,
   "AuroraHeaterPower": 1150
 }
