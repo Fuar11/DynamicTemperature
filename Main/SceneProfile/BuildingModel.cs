@@ -24,13 +24,22 @@ namespace DynamicTemperature
 
         //Totals
 
-        public readonly float AirCapacity;            // J/°C to warm the air node by 1 °C
-        public readonly float MassCapacity;           // J/°C to warm the mass node by 1 °C (surfaces + contents)
-        public readonly float ConvectionConductance;  // W/°C between air and mass
-        public readonly float DraftConductance;       // W/°C from air to outdoor air (drafts)
-        public readonly float WindowConductance;      // W/°C from air to outdoor air (windows)
-        public readonly float OutdoorConductance;     // W/°C from mass to outdoor air (surfaces exposed to air)
-        public readonly float GroundConductance;      // W/°C from mass to the ground
+        // The sim's three temperatures: the air, the inner layer of every surface (plus contents), and the outer layer.
+        //   heat sources -> air <-> inner <-> outer -> outdoor air / ground
+        //                   air -> outdoor air (drafts, windows)
+        //                   inner -> outdoor air / ground, for surfaces with no outer layer (thin metal)
+
+        public readonly float AirCapacity;                // J/°C to warm the air by 1 °C
+        public readonly float InnerCapacity;              // J/°C to warm the inner layer and mass contents by 1 °C
+        public readonly float OuterCapacity;              // J/°C to warm the outer layer by 1 °C
+        public readonly float ConvectionConductance;      // W/°C between air and inner layers
+        public readonly float InnerToOuterConductance;    // W/°C between inner and outer layers
+        public readonly float DraftConductance;           // W/°C from air to outdoor air (leakage and holes)
+        public readonly float WindowConductance;          // W/°C from air to outdoor air (windows)
+        public readonly float InnerToOutdoorConductance;  // W/°C from inner layers to outdoor air (surfaces with no outer layer)
+        public readonly float InnerToGroundConductance;   // W/°C from inner layers to the ground (surfaces with no outer layer)
+        public readonly float OuterToOutdoorConductance;  // W/°C from outer layers to outdoor air
+        public readonly float OuterToGroundConductance;   // W/°C from outer layers to the ground
 
         private readonly string name;
 
@@ -137,35 +146,51 @@ namespace DynamicTemperature
             // Totals
 
             float interiorArea = 0f;
-            float massCapacity = ThermalConstants.CONTENTS_HEAT_CAPACITY * FloorArea;
-            float outdoorConductance = 0f;
-            float groundConductance = 0f;
+            float innerCapacity = ThermalConstants.CONTENTS_HEAT_CAPACITY * FloorArea;  // contents warm quickly, so they're inner
+            float outerCapacity = 0f;
+            float innerToOuter = 0f;
+            float innerToOutdoor = 0f;
+            float innerToGround = 0f;
+            float outerToOutdoor = 0f;
+            float outerToGround = 0f;
             float structuralSurfaceHeatLoss = 0f;
 
             foreach (Surface surface in new[] { Walls, Roof, Floor })
             {
                 interiorArea += surface.area;
-                massCapacity += surface.GetHeatCapacity();
+                innerCapacity += surface.GetInnerHeatCapacity();
+                outerCapacity += surface.GetOuterHeatCapacity();
+                innerToOuter += surface.GetInnerToOuterConductance();
 
-                if (surface.exposedToAir)
-                { 
-                    outdoorConductance += surface.GetSurfaceConductance();
-                    structuralSurfaceHeatLoss += (surface.area * surface.material.LeakageRate);
+                // Heat leaves from the outer layer, or straight from the inner layer if there's no outer layer.
+                float outside = surface.GetOutsideConductance();
+                if (surface.HasOuterLayer())
+                {
+                    if (surface.exposedToAir) outerToOutdoor += outside;
+                    else outerToGround += outside;
                 }
-                else groundConductance += surface.GetSurfaceConductance();
+                else
+                {
+                    if (surface.exposedToAir) innerToOutdoor += outside;
+                    else innerToGround += outside;
+                }
+
+                if (surface.exposedToAir) structuralSurfaceHeatLoss += surface.area * surface.material.LeakageRate;
             }
 
             float structuralIntegrityHeatLoss = profile.AirChangesPerHour * AirVolume;
 
-
-
             AirCapacity = AirVolume * ThermalConstants.AIR_VOLUMETRIC_HEAT_CAPACITY;
-            MassCapacity = massCapacity;
+            InnerCapacity = innerCapacity;
+            OuterCapacity = outerCapacity;
             ConvectionConductance = ThermalConstants.CONVECTION_COEFFICIENT * interiorArea;
+            InnerToOuterConductance = innerToOuter;
             DraftConductance = (structuralSurfaceHeatLoss + structuralIntegrityHeatLoss) * ThermalConstants.AIR_VOLUMETRIC_HEAT_CAPACITY / 3600f;
             WindowConductance = ThermalConstants.WINDOW_LOSS * profile.WindowSquare;
-            OutdoorConductance = outdoorConductance;
-            GroundConductance = groundConductance;
+            InnerToOutdoorConductance = innerToOutdoor;
+            InnerToGroundConductance = innerToGround;
+            OuterToOutdoorConductance = outerToOutdoor;
+            OuterToGroundConductance = outerToGround;
         }
 
         private static Surface CreateFloor(FloorType floorType, float floorArea)
@@ -189,16 +214,18 @@ namespace DynamicTemperature
 
         public string toString()
         {
-            float shellConductance = OutdoorConductance + GroundConductance;
-            float massHours = shellConductance > 0f ? MassCapacity / shellConductance / 3600f : 0f;
+            float totalLoss = DraftConductance + WindowConductance + InnerToOutdoorConductance + InnerToGroundConductance
+                + OuterToOutdoorConductance + OuterToGroundConductance;
+            float coolHours = totalLoss > 0f ? (InnerCapacity + OuterCapacity) / totalLoss / 3600f : 0f;
             float airMinutes = ConvectionConductance > 0f ? AirCapacity / ConvectionConductance / 60f : 0f;
 
             return $"[BuildingModel] {name}\n" +
                    $"  geometry: floor {FloorArea:0.#} m², walls {WallArea:0.#} m², roof/ceiling {RoofArea:0.#} m², air {AirVolume:0.#} m³\n" +
-                   $"  capacity: air {AirCapacity / 1000f:0.#} kJ/°C, mass {MassCapacity / 1000000f:0.00} MJ/°C\n" +
-                   $"  W/°C: convection {ConvectionConductance:0}, drafts {DraftConductance:0.#}, windows {WindowConductance:0.#}, " +
-                   $"shell->outdoor {OutdoorConductance:0.#}, shell->ground {GroundConductance:0.#}\n" +
-                   $"  timescales: air follows mass in ~{airMinutes:0.#} min, mass cools in ~{massHours:0.#} h";
+                   $"  capacity: air {AirCapacity / 1000f:0.#} kJ/°C, inner {InnerCapacity / 1000000f:0.00} MJ/°C, outer {OuterCapacity / 1000000f:0.00} MJ/°C\n" +
+                   $"  W/°C: air<->inner {ConvectionConductance:0}, inner<->outer {InnerToOuterConductance:0}, drafts {DraftConductance:0.#}, windows {WindowConductance:0.#}\n" +
+                   $"        inner->outdoor {InnerToOutdoorConductance:0.#}, inner->ground {InnerToGroundConductance:0.#}, " +
+                   $"outer->outdoor {OuterToOutdoorConductance:0.#}, outer->ground {OuterToGroundConductance:0.#}\n" +
+                   $"  timescales: air follows inner layer in ~{airMinutes:0.#} min, whole building cools in ~{coolHours:0.#} h";
         }
     }
 }

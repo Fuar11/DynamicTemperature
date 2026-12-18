@@ -21,20 +21,55 @@ namespace DynamicTemperature
             this.exposedToAir = exposedToAir;
         }
 
-        // Watts leaking through this surface per °C of difference between the two sides, W/°C.
-        public float GetSurfaceConductance()
+        // A surface is split into two layers;
+        //   inner: the side facing the inside of the room, as deep as heat soaks in over ACTIVE_DEPTH_PERIOD. Warms within hours.
+        //   outer: the rest of the wall's thickness, heat conducts out to the outdoor air or ground. Warms and cools over days.
+        // Thin surfaces are all inner layer and have no outer layer.
+
+        // Thickness of the inner layer, m.
+        public float GetInnerThickness()
         {
-            float r  = thickness / material.Conductivity + extraInsulation + (exposedToAir ? ThermalConstants.SURFACE_FILM_R_OUT : 0);
-            return area/r;
+            return Mathf.Min(thickness, material.GetActiveDepth());
         }
 
-        // Heat needed to warm the part of this surface that stores heat by 1 °C, J/°C.
-        // Only the inner layer (active depth) stores heat, but never more than the surface is thick.
-        public float GetHeatCapacity()
+        // Thickness of the outer layer, m. 0 for thin surfaces.
+        public float GetOuterThickness()
         {
-            float depth = Mathf.Min(thickness, material.GetActiveDepth());
+            return thickness - GetInnerThickness();
+        }
 
-            return area * depth * material.GetDensitySI() * material.GetSpecificHeatSI();
+        public bool HasOuterLayer()
+        {
+            return GetOuterThickness() > 0f;
+        }
+
+        // Heat needed to warm the inner layer by 1 °C
+        public float GetInnerHeatCapacity()
+        {
+            return area * GetInnerThickness() * material.GetDensitySI() * material.GetSpecificHeatSI();
+        }
+
+        // Heat needed to warm the outer layer by 1 °C
+        public float GetOuterHeatCapacity()
+        {
+            return area * GetOuterThickness() * material.GetDensitySI() * material.GetSpecificHeatSI();
+        }
+
+        // Watts flowing between the inner and outer layers
+        // Through the material from the middle of one layer to the middle of the other (half the full thickness).
+        public float GetInnerToOuterConductance()
+        {
+            if (!HasOuterLayer()) return 0f;
+            return area / (thickness / 2f / material.Conductivity);
+        }
+
+        // Watts flowing from the outermost layer to the far side (outdoor air or ground)
+        // From the middle of that layer, through the rest of the material, insulation, ground, snow, etc...
+        public float GetOutsideConductance()
+        {
+            float fromMiddle = HasOuterLayer() ? GetOuterThickness() / 2f : GetInnerThickness() / 2f;
+            float r = fromMiddle / material.Conductivity + extraInsulation + (exposedToAir ? ThermalConstants.SURFACE_FILM_R_OUT : 0f);
+            return area / r;
         }
     }
 }

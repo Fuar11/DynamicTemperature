@@ -581,16 +581,13 @@ namespace DynamicTemperature
                 DynamicTempSim? ww = DynamicTemperature.dtManager.GetSpaceAssociatedWithFire(__instance.gameObject);
                 if (ww is null) return;
 
-                if (DynamicTemperature.settings.UseTemperatureBasedFires)
-                {
-                    float power = HeatSourceValues.FIRE_TEMP_POWER_PER_C * __instance.m_TempIncrease;
-                    ww.Heat(power);
-                } else
-                {
-                    float powerCoefficient = __instance.m_TempIncrease / __instance.m_MaxTempIncrease;
-                    float power = HeatSourceValues.FIRE_POWER;
-                    ww.Heat(power * powerCoefficient);
-                }
+            
+                float power = HeatSourceValues.FIRE_TEMP_POWER_PER_C * __instance.m_TempIncrease;
+                ww.Heat(power);
+        
+                //if fire overhaul is installed do x
+
+               
             }
         }
 

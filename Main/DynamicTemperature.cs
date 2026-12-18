@@ -30,7 +30,7 @@ namespace DynamicTemperature
 
         public override void OnInitializeMelon()
 		{
-            //settings.AddToModSettings("DynamicTemperature");
+            settings.AddToModSettings("DynamicTemperature");
             LoadIndoorSpaces();
 			MelonLogger.Msg("DynamicTemperature loaded!");
         }

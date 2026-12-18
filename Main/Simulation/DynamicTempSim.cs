@@ -11,9 +11,10 @@ namespace DynamicTemperature
     {
         public string Name = "";
         public SceneProfile? Profile;
-        // The two nodes of the building (see BuildingModel). The game temperature is their average.
-        public double airTemperature;   // °C, temperature of the air/volume of a space, warms quickly via convection.
-        public double massTemperature;  // °C, temperature of the physical mass in a space; walls, roof, floor and contents, warms and cools slowly via conduction.
+        // The three temperatures of the building (see BuildingModel). The game temperature is the average of air and inner.
+        public double airTemperature;    // °C, the air in the space. Heated by heat sources, follows the inner layer within minutes.
+        public double innerWallTemperature;  // °C, the room-facing layer of walls, roof and floor, plus contents. Warms within hours.
+        public double outerWallTemperature;  // °C, the rest of the walls, roof and floor. Warms and cools over days.
 
         private double pendingHeat;  // J added by heat sources since the last step
 
@@ -24,11 +25,12 @@ namespace DynamicTemperature
         {
             Name = dataToLoad.Name;
             airTemperature = dataToLoad.airTemperature;
-            massTemperature = dataToLoad.massTemperature;
+            innerWallTemperature = dataToLoad.innerWallTemperature;
+            outerWallTemperature = dataToLoad.outerWallTemperature;
             TrackedHeatSources = dataToLoad.trackedHeatSources;
             Profile = DynamicTemperature.LoadSceneProfile(dataToLoad.ProfileName);
-            if (!dataToLoad.hasTemperatures) ResetToEquilibrium();
         }
+
         public DynamicTempSimProxy SaveData()
         {
             SaveManager sm = DynamicTemperature.saveManager;
@@ -36,8 +38,8 @@ namespace DynamicTemperature
 
             dataToSave.Name = Name;
             dataToSave.airTemperature = airTemperature;
-            dataToSave.massTemperature = massTemperature;
-            dataToSave.hasTemperatures = true;
+            dataToSave.innerWallTemperature = innerWallTemperature;
+            dataToSave.outerWallTemperature = outerWallTemperature;
             dataToSave.trackedHeatSources = TrackedHeatSources;
             dataToSave.ProfileName = Profile is null ? "default" : Profile.Name;
 
@@ -77,7 +79,8 @@ namespace DynamicTemperature
 
         public float GetTemperature()
         {
-            return (float)((airTemperature + massTemperature) / 2.0);
+            // What the player feels: roughly half the air, half the heat radiating off the room-facing surfaces.
+            return (float)((airTemperature + innerWallTemperature) / 2.0);
         }
 
         private void Simulate(float seconds)
@@ -94,7 +97,7 @@ namespace DynamicTemperature
 
             for (int i = 0; i < steps; i++)
             {
-                CalculateTemperatures(model, stepSeconds, power, outdoorTemp, ref airTemperature, ref massTemperature);
+                CalculateTemperatures(model, stepSeconds, power, outdoorTemp, ref airTemperature, ref innerWallTemperature, ref outerWallTemperature);
             }
         }
 
@@ -102,52 +105,69 @@ namespace DynamicTemperature
         {
             BuildingModel? model = Profile?.Model;
             if (model is null) return;
-            GetEquilibrium(model, out airTemperature, out massTemperature);
+            GetEquilibrium(model, out airTemperature, out innerWallTemperature, out outerWallTemperature);
             pendingHeat = 0;
         }
 
-        // Where the air and mass settle with no heat sources: an infinitely long step with no power.
-        private static void GetEquilibrium(BuildingModel model, out double airTemp, out double massTemp)
+        // Where the building settles with no heat sources: an infinitely long step with no power.
+        private static void GetEquilibrium(BuildingModel model, out double airTemp, out double innerTemp, out double outerTemp)
         {
             airTemp = 0;
-            massTemp = 0;
+            innerTemp = 0;
+            outerTemp = 0;
 
-            CalculateTemperatures(model, double.PositiveInfinity, 0, DynamicTemperature.GetOutdoorTargetTemperature(), ref airTemp, ref massTemp);
+            CalculateTemperatures(model, double.PositiveInfinity, 0, DynamicTemperature.GetOutdoorTargetTemperature(),
+                ref airTemp, ref innerTemp, ref outerTemp);
         }
 
-        // Backward-Euler step. finds the air and mass temperatures at the end of the step.
-        // Each new temperature is a weighted average of everything pulling against it.
-        // Its old temperature (weighted by its inertia), the other temperature holding mass, outdoor temperature, the ground and heat sources.
-        // The air and mass pull on each other, so both are solved together.
+        // Backward-Euler step: finds the air, inner and outer temperatures at the end of the step.
+        // Each new temperature is a weighted average of everything affecting it
+        // its old temperature (weighted by its inertia), its neighbours, outdoor air, the ground and heat sources.
+        //   air   <-> inner layer (convection), air -> outdoor (drafts, holes, windows)
+        //   inner <-> outer layer (conduction), inner -> outdoor/ground (conduction, but only for surfaces with no outer layer)
+        //   outer -> outdoor/ground (conduction)
         private static void CalculateTemperatures(BuildingModel model, double stepSeconds, double power, double outdoorTemp,
-            ref double airTemp, ref double massTemp)
+            ref double airTemp, ref double innerTemp, ref double outerTemp)
         {
             double lossCoefficient = DynamicTemperature.settings.HeatLossCoefficient;
             double groundTemp = ThermalConstants.GROUND_TEMPERATURE;
 
             // How strongly each pair is linked, W/°C.
-            double airToMass     = model.ConvectionConductance;
-            double airToOutdoor  = (model.DraftConductance + model.WindowConductance) * lossCoefficient;
-            double massToOutdoor = model.OutdoorConductance * lossCoefficient;
-            double massToGround  = model.GroundConductance * lossCoefficient;
+            double airToInner     = model.ConvectionConductance;
+            double innerToOuter   = model.InnerToOuterConductance;
+            double airToOutdoor   = (model.DraftConductance + model.WindowConductance) * lossCoefficient;
+            double innerToOutdoor = model.InnerToOutdoorConductance * lossCoefficient;
+            double innerToGround  = model.InnerToGroundConductance * lossCoefficient;
+            double outerToOutdoor = model.OuterToOutdoorConductance * lossCoefficient;
+            double outerToGround  = model.OuterToGroundConductance * lossCoefficient;
 
-            // How strongly each piece holds onto it's energy
-            double airInertia  = model.AirCapacity / stepSeconds;
-            double massInertia = model.MassCapacity / stepSeconds;
+            // How strongly each part holds on to its old temperature over this step, W/°C. 0 for an infinite step.
+            double airInertia   = model.AirCapacity / stepSeconds;
+            double innerInertia = model.InnerCapacity / stepSeconds;
+            double outerInertia = model.OuterCapacity / stepSeconds;
 
-            // Total weight on each piece's new temperature
-            double airWeight  = airInertia + airToMass + airToOutdoor;
-            double massWeight = massInertia + airToMass + massToOutdoor + massToGround;
+            double airWeight   = airInertia + airToInner + airToOutdoor;
+            double innerWeight = innerInertia + airToInner + innerToOuter + innerToOutdoor + innerToGround;
+            double outerWeight = outerInertia + innerToOuter + outerToOutdoor + outerToGround;
 
-            double airPull  = airInertia * airTemp + power + airToOutdoor * outdoorTemp;
-            double massPull = massInertia * massTemp + massToOutdoor * outdoorTemp + massToGround * groundTemp;
+            double airPull   = airInertia * airTemp + power + airToOutdoor * outdoorTemp;
+            double innerPull = innerInertia * innerTemp + innerToOutdoor * outdoorTemp + innerToGround * groundTemp;
+            double outerPull = outerInertia * outerTemp + outerToOutdoor * outdoorTemp + outerToGround * groundTemp;
 
-            // Solve the two weighted averages together
-            double value = airWeight * massWeight - airToMass * airToMass;
-            if (value <= 0) return;
+            double innerWeightWithOuter = innerWeight;
+            double innerPullWithOuter = innerPull;
+            if (outerWeight > 0)
+            {
+                innerWeightWithOuter -= innerToOuter * innerToOuter / outerWeight;
+                innerPullWithOuter += innerToOuter * outerPull / outerWeight;
+            }
 
-            airTemp  = (airPull * massWeight + airToMass * massPull) / value;
-            massTemp = (massPull * airWeight + airToMass * airPull) / value;
+            double determinaningFactor = airWeight * innerWeightWithOuter - airToInner * airToInner;
+            if (determinaningFactor <= 0) return;
+
+            airTemp   = (airPull * innerWeightWithOuter + airToInner * innerPullWithOuter) / determinaningFactor;
+            innerTemp = (innerPullWithOuter * airWeight + airToInner * airPull) / determinaningFactor;
+            outerTemp = outerWeight > 0 ? (outerPull + innerToOuter * innerTemp) / outerWeight : innerTemp;
         }
 
         public void MaybeEndSim()
@@ -176,9 +196,10 @@ namespace DynamicTemperature
         {
             BuildingModel? model = Profile?.Model;
             if (model is null) return false;
-            GetEquilibrium(model, out double restingAir, out double restingMass);
+            GetEquilibrium(model, out double restingAir, out double restingInner, out double restingOuter);
             return airTemperature - restingAir > ThermalConstants.CULL_THRESHOLD
-                || massTemperature - restingMass > ThermalConstants.CULL_THRESHOLD;
+                || innerWallTemperature - restingInner > ThermalConstants.CULL_THRESHOLD
+                || outerWallTemperature - restingOuter > ThermalConstants.CULL_THRESHOLD;
         }
 
         public void Update()

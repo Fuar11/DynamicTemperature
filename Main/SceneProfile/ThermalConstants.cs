@@ -37,8 +37,9 @@ namespace DynamicTemperature
         // Furniture, shelves, objects, etc., J/(K) per m² of floor area.
         public const float CONTENTS_HEAT_CAPACITY = 15000f;
 
-        // Length of the heating cycle used for a material's active depth, in one day.
-        public const float ACTIVE_DEPTH_PERIOD = 86400f;
+        // Heating time that sets a surface's inner layer (6 hours): the depth heat soaks into over this long.
+        // The rest of the surface's thickness is the outer layer, which holds heat over days.
+        public const float ACTIVE_DEPTH_PERIOD = 21600f;
 
         // Simulation
 

@@ -14,10 +14,6 @@ namespace DynamicTemperature.Utilities
         [Slider(0.1f, 10f)]
         public float HeatLossCoefficient = 1;
 
-        [Name("Use temperature-based fire heat gain")]
-        [Description("If enabled, fire power will be calculated based on its current temperature. Don't use it with vanilla fires")]
-        public bool UseTemperatureBasedFires = false;
-
         [Name("Aurora powers electric heaters")]
         [Description("If enabled, some large industrial buildings will have their internal heating systems turned on during auroras")]
         public bool UseAuroraHeaters = false;
