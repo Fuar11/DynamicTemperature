@@ -9,7 +9,7 @@
   "RoofTag": "FLAT",
   "Attic": false,
   "WindowSquare": 1,
-  "AirChangesPerHour": 5,
+  "AirChangesPerHour": 3,
   "AuroraPower": 500,
   "AuroraHeaterPower": 350
 }

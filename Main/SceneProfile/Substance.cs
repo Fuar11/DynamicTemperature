@@ -8,13 +8,14 @@ namespace DynamicTemperature
         public readonly float Density;           // g/cm³ (x1000 for kg/m³)
         public readonly float SpecificHeat;      // kJ/(kg·K) (x1000 for J/(kg·K))
         public readonly float DefaultThickness;  // typical wall thickness, m
-
-        public Substance(float conductivity, float density, float specificHeat, float defaultThickness)
+        public readonly float LeakageRate; // Amount of heat that escapes through the material via convection
+        public Substance(float conductivity, float density, float specificHeat, float defaultThickness, float leakageRate)
         {
             Conductivity = conductivity;
             Density = density;
             SpecificHeat = specificHeat;
             DefaultThickness = defaultThickness;
+            LeakageRate = leakageRate;
         }
 
         // Density in kg/m³

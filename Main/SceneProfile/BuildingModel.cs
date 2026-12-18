@@ -12,7 +12,7 @@ namespace DynamicTemperature
         //Geometry
 
         public readonly float FloorArea;  // m²
-        public readonly float WallArea;   // m², walls incl. gable/shed end walls, minus windows
+        public readonly float WallArea;   // m², walls minus windows
         public readonly float RoofArea;   // m², the roof, or the flat ceiling when there's an attic
         public readonly float AirVolume;  // m³, heated air (includes the space under the roof unless there's an attic)
 
@@ -118,7 +118,7 @@ namespace DynamicTemperature
 
             // Surfaces
 
-            Substance shellMaterial = new Substance(profile.Conductivity, profile.Density, profile.SpecificHeat, profile.Thickness);
+            Substance shellMaterial = new Substance(profile.Conductivity, profile.Density, profile.SpecificHeat, profile.Thickness, profile.Material.LeakageRate);
             bool underground = profile.Floor == FloorType.Underground;
             bool roofUnderground = profile.Roof == RoofType.Bunker;
 
@@ -140,22 +140,29 @@ namespace DynamicTemperature
             float massCapacity = ThermalConstants.CONTENTS_HEAT_CAPACITY * FloorArea;
             float outdoorConductance = 0f;
             float groundConductance = 0f;
+            float structuralSurfaceHeatLoss = 0f;
 
             foreach (Surface surface in new[] { Walls, Roof, Floor })
             {
                 interiorArea += surface.area;
                 massCapacity += surface.GetHeatCapacity();
 
-                if (surface.exposedToAir) outdoorConductance += surface.GetSurfaceConductance();
+                if (surface.exposedToAir)
+                { 
+                    outdoorConductance += surface.GetSurfaceConductance();
+                    structuralSurfaceHeatLoss += (surface.area * surface.material.LeakageRate);
+                }
                 else groundConductance += surface.GetSurfaceConductance();
             }
 
-            float airChangesPerHour = profile.AirChangesPerHour > 0f ? profile.AirChangesPerHour : ThermalConstants.DEFAULT_AIR_CHANGES_PER_HOUR;
+            float structuralIntegrityHeatLoss = profile.AirChangesPerHour * AirVolume;
+
+
 
             AirCapacity = AirVolume * ThermalConstants.AIR_VOLUMETRIC_HEAT_CAPACITY;
             MassCapacity = massCapacity;
             ConvectionConductance = ThermalConstants.CONVECTION_COEFFICIENT * interiorArea;
-            DraftConductance = AirCapacity * airChangesPerHour / 3600f;
+            DraftConductance = (structuralSurfaceHeatLoss + structuralIntegrityHeatLoss) * ThermalConstants.AIR_VOLUMETRIC_HEAT_CAPACITY / 3600f;
             WindowConductance = ThermalConstants.WINDOW_LOSS * profile.WindowSquare;
             OutdoorConductance = outdoorConductance;
             GroundConductance = groundConductance;

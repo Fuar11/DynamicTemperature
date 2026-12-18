@@ -10,13 +10,13 @@
         // ---------------------------------------------------------------------
 
         // Material presets, picked by MaterialTag.            k       density    heat cap.  thickness
-        public static readonly Substance AIR       = new Substance(0.022f, 0.001293f, 1.007f,    0f);
-        public static readonly Substance WOOD      = new Substance(0.15f,  0.52f,     1.70f,     0.15f);
-        public static readonly Substance CONCRETE  = new Substance(1.51f,  2.00f,     0.88f,     0.3f);
-        public static readonly Substance STEEL     = new Substance(50f,    7.80f,     0.47f,     0.002f);
-        public static readonly Substance ALUMINIUM = new Substance(200f,   2.69f,     0.89f,     0.002f);
-        public static readonly Substance GRANITE   = new Substance(2.4f,   2.60f,     0.79f,     1f);
-        public static readonly Substance BRICK     = new Substance(0.7f,   1.90f,     0.80f,     0.25f);
+        public static readonly Substance AIR       = new Substance(0.022f, 0.001293f, 1.007f,    0f, 100f);
+        public static readonly Substance WOOD      = new Substance(0.15f,  0.52f,     1.70f,     0.15f, 0.7f);
+        public static readonly Substance CONCRETE  = new Substance(1.51f,  2.00f,     0.88f,     0.3f, 0.1f);
+        public static readonly Substance STEEL     = new Substance(50f,    7.80f,     0.47f,     0.002f, 0.005f);
+        public static readonly Substance ALUMINIUM = new Substance(200f,   2.69f,     0.89f,     0.002f, 0.01f);
+        public static readonly Substance GRANITE   = new Substance(2.4f,   2.60f,     0.79f,     1f, 0f);
+        public static readonly Substance BRICK     = new Substance(0.7f,   1.90f,     0.80f,     0.25f, 0.3f);
 
         // Physics constants (window loss, surface films etc.) are in ThermalConstants.
 

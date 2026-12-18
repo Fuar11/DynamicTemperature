@@ -13,5 +13,5 @@
   "AuroraHeaterPower": 400,
   "InsulationRValue": 2,
   "DeltaTemperature": 2,
-  "AirChangesPerHour": 1.2
+  "AirChangesPerHour": 0.2
 }

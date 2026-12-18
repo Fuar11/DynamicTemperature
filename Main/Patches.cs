@@ -12,9 +12,9 @@ namespace DynamicTemperature
             static void Postfix(Weather __instance)
             {
                 DynamicTempSim? ww = DynamicTemperature.dtManager.GetCurrentSpace();
-                float deltaTemperature = ww is null ? 0 : ww.GetDeltaTemperature();
-                float newTemperature = DynamicTemperature.GetInsideTemperature() + deltaTemperature;
-                __instance.m_IndoorTemperatureCelsius = newTemperature;
+                __instance.m_IndoorTemperatureCelsius = ww is not null && ww.IsSimulated()
+                    ? ww.GetTemperature()
+                    : DynamicTemperature.GetInsideTemperature();
             }
         }
 

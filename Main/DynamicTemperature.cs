@@ -24,7 +24,7 @@ namespace DynamicTemperature
 
         // Spaces whose name contains any of these (case-insensitive) never get a sim: they're too big or too open
         // to hold warmth, so they just sit at the inside temperature (outdoor, no wind chill).
-        public static readonly string[] excludedSpaceKeywords = { "cave", "mine", "tunnel" };
+        public static readonly string[] excludedSpaceKeywords = { "cave", "mine", "tunnel", "LighthouseBIronRoad", "StoneChurch" };
         internal static SaveManager saveManager = new SaveManager();
         internal static Settings settings = new Settings();
 
@@ -120,6 +120,16 @@ namespace DynamicTemperature
             return w.m_BaseTemperature + emm.GetOutdoorTempDropCelcius(tod.GetDayNumber()) * -1 + DeltaTemperature;
         }
 
+        // The outdoor air temperature buildings lose heat to: base + day drop + blizzard drop, without wind chill.
+        public static float GetOutdoorTargetTemperature()
+        {
+            TimeOfDay tod = GameManager.GetTimeOfDayComponent();
+            Weather w = GameManager.GetWeatherComponent();
+            ExperienceModeManager emm = GameManager.GetExperienceModeManagerComponent();
+
+            return w.m_BaseTemperature + emm.GetOutdoorTempDropCelcius(tod.GetDayNumber()) * -1 + w.m_CurrentBlizzardDegreesDrop;
+        }
+
         public static float GetOutsideTemperature()
         {
             TimeOfDay tod = GameManager.GetTimeOfDayComponent();
@@ -193,7 +203,7 @@ namespace DynamicTemperature
         {
             string name = indoorSpaces.GetValueOrDefault(spaceName) ?? spaceName;
             string nameLower = name.ToLowerInvariant();
-            return excludedSpaceKeywords.Any(keyword => nameLower.Contains(keyword));
+            return excludedSpaceKeywords.Any(keyword => nameLower.Contains(keyword.ToLowerInvariant()));
         }
     }
 }

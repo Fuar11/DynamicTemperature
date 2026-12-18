@@ -8,7 +8,7 @@
   "FloorTag": "SLAB",
   "RoofTag": "GABLE",
   "Attic": false,
-  "AirChangesPerHour": 5,
+  "AirChangesPerHour": 2,
   "WindowSquare": 88,
   "AuroraPower": 5000,
   "AuroraHeaterPower": 12000

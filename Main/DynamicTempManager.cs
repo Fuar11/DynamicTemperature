@@ -373,6 +373,7 @@ namespace DynamicTemperature
             CurrentWalls.Name = CurrentSpace;
             TrackedSpaces[CurrentSpace] = go;
             ww.Profile = DynamicTemperature.LoadSceneProfile(CurrentSpaceMeta is not null ? CurrentSpaceMeta : CurrentSpace);
+            ww.ResetToEquilibrium();
 
             return ww;
         }

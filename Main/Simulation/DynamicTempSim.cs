@@ -11,8 +11,11 @@ namespace DynamicTemperature
     {
         public string Name = "";
         public SceneProfile? Profile;
-        public double storedMassHeat;
-        public float storedAirHeat;
+        // The two nodes of the building (see BuildingModel). The game temperature is their average.
+        public double airTemperature;   // °C, temperature of the air/volume of a space, warms quickly via convection.
+        public double massTemperature;  // °C, temperature of the physical mass in a space; walls, roof, floor and contents, warms and cools slowly via conduction.
+
+        private double pendingHeat;  // J added by heat sources since the last step
 
         private int FramesToCull = 60;
         private List<TrackedHeatSource> TrackedHeatSources = new List<TrackedHeatSource>();
@@ -20,10 +23,11 @@ namespace DynamicTemperature
         public void LoadData(DynamicTempSimProxy dataToLoad)
         {
             Name = dataToLoad.Name;
-            storedMassHeat = dataToLoad.storedMassHeat;
-            storedAirHeat = dataToLoad.storedAirHeat;
+            airTemperature = dataToLoad.airTemperature;
+            massTemperature = dataToLoad.massTemperature;
             TrackedHeatSources = dataToLoad.trackedHeatSources;
             Profile = DynamicTemperature.LoadSceneProfile(dataToLoad.ProfileName);
+            if (!dataToLoad.hasTemperatures) ResetToEquilibrium();
         }
         public DynamicTempSimProxy SaveData()
         {
@@ -31,21 +35,24 @@ namespace DynamicTemperature
             DynamicTempSimProxy? dataToSave = new DynamicTempSimProxy();
 
             dataToSave.Name = Name;
-            dataToSave.storedMassHeat = storedMassHeat;
-            dataToSave.storedAirHeat = storedAirHeat;
+            dataToSave.airTemperature = airTemperature;
+            dataToSave.massTemperature = massTemperature;
+            dataToSave.hasTemperatures = true;
             dataToSave.trackedHeatSources = TrackedHeatSources;
             dataToSave.ProfileName = Profile is null ? "default" : Profile.Name;
 
             return dataToSave;
         }
 
+        // Adds a heat source's output (W) for this frame. Called every frame by each active source;
+        // the heat goes into the air at the next step. time overrides the frame's game seconds.
         public void Heat(float rawHeat, float time = 0)
         {
-            float heat = rawHeat * DynamicTemperature.settings.HeatGainCoefficient;
             if (Profile is null) return;
+            float power = rawHeat * DynamicTemperature.settings.HeatGainCoefficient;
             TimeOfDay tod = GameManager.GetTimeOfDayComponent();
             float numSecondsDelta = time != 0 ? time : tod.GetTODSeconds(Time.deltaTime);
-            storedMassHeat += heat * numSecondsDelta;
+            pendingHeat += power * numSecondsDelta;
         }
 
         // Heat from the space's electronics (and heaters, if that setting is on) while an aurora is active.
@@ -63,44 +70,94 @@ namespace DynamicTemperature
             return auroraManager != null && auroraManager.IsFullyActive();
         }
 
-        public void HeatLoss(float time = 0)
+        public bool IsSimulated()
         {
-            if (Profile is null) return;
-            TimeOfDay tod = GameManager.GetTimeOfDayComponent();
-
-            float deltaTemperature = this.GetDeltaTemperature();
-            float insideTemperature = DynamicTemperature.GetInsideTemperature() - Profile.DeltaTemperature;
-            float outsideTemperature = DynamicTemperature.GetOutsideTemperature();
-            deltaTemperature += insideTemperature - outsideTemperature;
-
-            float numSecondsDelta = time != 0 ? time : tod.GetTODSeconds(Time.deltaTime);
-            
-            FabricHeatLoss(numSecondsDelta, deltaTemperature);
-            AirHeatLoss(numSecondsDelta, deltaTemperature);
+            return Profile?.Model is not null;
         }
 
-        public void FabricHeatLoss(float numSecondsDelta, float deltaTemperature)
+        public float GetTemperature()
         {
-            if (Profile is null) return;
-            storedMassHeat -= 10 * numSecondsDelta;
-            storedMassHeat -= Profile.GetUValue() * Profile.GetWallArea() * deltaTemperature * numSecondsDelta;
-
-            storedMassHeat -= ThermalConstants.WINDOW_LOSS * Profile.WindowSquare * deltaTemperature * numSecondsDelta * DynamicTemperature.settings.HeatLossCoefficient;
+            return (float)((airTemperature + massTemperature) / 2.0);
         }
 
-        public void AirHeatLoss(float numSecondsDelta, float deltaTemperature)
+        private void Simulate(float seconds)
         {
-            if (Profile is null) return;
+            BuildingModel? model = Profile?.Model;
+            if (model is null || seconds <= 0f) return;
 
-            float hoursPassed = numSecondsDelta / 3600;
+            double power = pendingHeat / seconds; 
+            pendingHeat = 0;
 
-            float airToLeave = Profile.AirChangesPerHour * Profile.GetAirVolume() * SceneProfile.AIR.Density * hoursPassed;
-            storedAirHeat -= airToLeave * SceneProfile.AIR.SpecificHeat * deltaTemperature * DynamicTemperature.settings.HeatLossCoefficient;
+            float outdoorTemp = DynamicTemperature.GetOutdoorTargetTemperature();
+            int steps = Mathf.Clamp(Mathf.CeilToInt(seconds / ThermalConstants.STEP_SIZE), 1, ThermalConstants.MAX_STEPS);
+            double stepSeconds = (double)seconds / steps;
+
+            for (int i = 0; i < steps; i++)
+            {
+                CalculateTemperatures(model, stepSeconds, power, outdoorTemp, ref airTemperature, ref massTemperature);
+            }
         }
 
-        public void MaybeCull()
+        public void ResetToEquilibrium()
         {
-            if (DynamicTemperature.dtManager.GetCurrentSpaceName() == Name || DynamicTemperature.dtManager.HasRegisteredHeaters(this) || storedMassHeat > 1000)
+            BuildingModel? model = Profile?.Model;
+            if (model is null) return;
+            GetEquilibrium(model, out airTemperature, out massTemperature);
+            pendingHeat = 0;
+        }
+
+        // Where the air and mass settle with no heat sources: an infinitely long step with no power.
+        private static void GetEquilibrium(BuildingModel model, out double airTemp, out double massTemp)
+        {
+            airTemp = 0;
+            massTemp = 0;
+
+            CalculateTemperatures(model, double.PositiveInfinity, 0, DynamicTemperature.GetOutdoorTargetTemperature(), ref airTemp, ref massTemp);
+        }
+
+        // Backward-Euler step. finds the air and mass temperatures at the end of the step.
+        // Each new temperature is a weighted average of everything pulling against it.
+        // Its old temperature (weighted by its inertia), the other temperature holding mass, outdoor temperature, the ground and heat sources.
+        // The air and mass pull on each other, so both are solved together.
+        private static void CalculateTemperatures(BuildingModel model, double stepSeconds, double power, double outdoorTemp,
+            ref double airTemp, ref double massTemp)
+        {
+            double lossCoefficient = DynamicTemperature.settings.HeatLossCoefficient;
+            double groundTemp = ThermalConstants.GROUND_TEMPERATURE;
+
+            // How strongly each pair is linked, W/°C.
+            double airToMass     = model.ConvectionConductance;
+            double airToOutdoor  = (model.DraftConductance + model.WindowConductance) * lossCoefficient;
+            double massToOutdoor = model.OutdoorConductance * lossCoefficient;
+            double massToGround  = model.GroundConductance * lossCoefficient;
+
+            // How strongly each piece holds onto it's energy
+            double airInertia  = model.AirCapacity / stepSeconds;
+            double massInertia = model.MassCapacity / stepSeconds;
+
+            // Total weight on each piece's new temperature
+            double airWeight  = airInertia + airToMass + airToOutdoor;
+            double massWeight = massInertia + airToMass + massToOutdoor + massToGround;
+
+            double airPull  = airInertia * airTemp + power + airToOutdoor * outdoorTemp;
+            double massPull = massInertia * massTemp + massToOutdoor * outdoorTemp + massToGround * groundTemp;
+
+            // Solve the two weighted averages together
+            double value = airWeight * massWeight - airToMass * airToMass;
+            if (value <= 0) return;
+
+            airTemp  = (airPull * massWeight + airToMass * massPull) / value;
+            massTemp = (massPull * airWeight + airToMass * airPull) / value;
+        }
+
+        public void MaybeEndSim()
+        {
+            bool keep = DynamicTemperature.dtManager.GetCurrentSpaceName() == Name
+                || DynamicTemperature.dtManager.HasRegisteredHeaters(this)
+                || TrackedHeatSources.Count > 0
+                || HasStoredWarmth();
+
+            if (keep)
             {
                 FramesToCull = 60;
                 return;
@@ -113,6 +170,15 @@ namespace DynamicTemperature
             }
             DynamicTemperature.dtManager.RemoveIrrelevantSpace(this);
             Destroy(this.gameObject);
+        }
+
+        private bool HasStoredWarmth()
+        {
+            BuildingModel? model = Profile?.Model;
+            if (model is null) return false;
+            GetEquilibrium(model, out double restingAir, out double restingMass);
+            return airTemperature - restingAir > ThermalConstants.CULL_THRESHOLD
+                || massTemperature - restingMass > ThermalConstants.CULL_THRESHOLD;
         }
 
         public void Update()
@@ -141,14 +207,14 @@ namespace DynamicTemperature
                 TrackedHeatSources.Remove(source);
             }
 
-            if (totalHeatPower > 0) Heat(totalHeatPower);
+            if (totalHeatPower > 0) Heat(totalHeatPower, numSecondsDelta);
 
-            if (IsPlayerInside()) Heat(GetPlayerHeatPower());
+            if (IsPlayerInside()) Heat(GetPlayerHeatPower(), numSecondsDelta);
 
             if (IsAuroraActive()) AuroraHeat();
 
-            HeatLoss();
-            MaybeCull();
+            Simulate(numSecondsDelta);
+            MaybeEndSim();
         }
 
         // The player is inside this space when it's the manager's current space.
@@ -183,13 +249,6 @@ namespace DynamicTemperature
             }
 
             return power;
-        }
-
-        public float GetDeltaTemperature()
-        {
-            if (Profile is null) return 0;
-            if (storedMassHeat < 0) return 0;
-            return (float)(storedMassHeat / (Profile.GetMass() * Profile.SpecificHeat * 1000));
         }
 
         public void AddTrackedHeatSource(string type, string pdid, float power, float seconds)
