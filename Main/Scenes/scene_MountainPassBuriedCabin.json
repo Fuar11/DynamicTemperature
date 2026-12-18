@@ -10,7 +10,7 @@
   "Attic": false,
   "WindowSquare": 1,
   "AuroraPower": 320,
-  "AuroraHeaterPower": 400,
+  "AuroraHeaterPower": 1500,
   "InsulationRValue": 2,
   "DeltaTemperature": 2,
   "AirChangesPerHour": 0.2
