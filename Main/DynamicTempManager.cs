@@ -1,5 +1,6 @@
 ﻿using DynamicTemperature.Utilities;
 using FireOverhaul.Component;
+using FireOverhaul.Simulation;
 using HarmonyLib;
 using Il2Cpp;
 using Il2CppEasyRoads3Dv3;
@@ -29,6 +30,7 @@ namespace DynamicTemperature
             if (Instance is null) return;
             TrackedSpaces.Clear();
             RegisteredHeaters.Clear();
+            if (DynamicTemperature.fireOverhaulInstalled) FireOverhaulInternal.Clear();  // copies from before the load are stale
 
             SaveManager saveManager = DynamicTemperature.saveManager;
             DynamicTempManagerProxy dataToLoad = saveManager.LoadSpaceManager();
@@ -156,7 +158,7 @@ namespace DynamicTemperature
                 if (f is null) continue;
                 if (f.GetRemainingLifeTimeSeconds() < 1) continue;
                 string pdid = f.GetComponent<ObjectGuid>().PDID;
-                ww.AddTrackedHeatSource("FIRE", pdid, HeatSourceValues.FIRE_POWER, f.GetRemainingLifeTimeSeconds());
+                ww.AddTrackedHeatSource("FIRE", pdid, GetTrackedFirePower(f, pdid), f.GetRemainingLifeTimeSeconds());
             }
 
             FlareItem[] allFlares = GameObject.FindObjectsOfType<FlareItem>();
@@ -257,7 +259,7 @@ namespace DynamicTemperature
                     Fire f = firesPresent[entry.Key];
                     if (f.GetRemainingLifeTimeSeconds() < 1) continue;
                     string pdid = f.GetComponent<ObjectGuid>().PDID;
-                    entry.Value.AddTrackedHeatSource("FIRE", pdid, HeatSourceValues.FIRE_POWER, f.GetRemainingLifeTimeSeconds());
+                    entry.Value.AddTrackedHeatSource("FIRE", pdid, GetTrackedFirePower(f, pdid), f.GetRemainingLifeTimeSeconds());
                     continue;
                 }
                 if (flaresPresent.ContainsKey(entry.Key))
@@ -571,6 +573,15 @@ namespace DynamicTemperature
             return null;
         }
 
+        // Power of a fire in a scene the player is leaving. With FireOverhaul, its simulation keeps running
+        // (see FireOverhaulInternal) and updates the power as it burns; otherwise a flat value.
+        private static float GetTrackedFirePower(Fire fire, string pdid)
+        {
+            if (DynamicTemperature.fireOverhaulInstalled && FireOverhaulInternal.TryStartTracking(fire.gameObject, pdid, out float power))
+                return power;
+            return HeatSourceValues.FIRE_POWER;
+        }
+
         [HarmonyPatch(typeof(HeatSource), nameof(HeatSource.Update))]
         internal class HeatSourceUpdatePatch
         {
@@ -632,16 +643,83 @@ namespace DynamicTemperature
             }
         }
 
+        // Everything that touches FireOverhaul's types
         internal static class FireOverhaulInternal
         {
+            private const float STEP_SIZE = 60f;  // game seconds per step
+            private const int MAX_STEPS = 200;    // steps per frame before steps get longer
+
+            private const float HEAT_SHARE_WOOD_STOVE = 0.7f; //amount of heat shared by a fire into the air via convection
+            private const float HEAT_SHARE_FIREPLACE = 0.25f;
+            private const float HEAT_SHARE_CAMPFIRE = 0.9f;
+            private const float HEAT_SHARE_FORGE = 0.5f;
+
+            // Not saved after loading, a tracked fire keeps its last power value until its time runs out.
+            private static readonly Dictionary<string, object> trackedFires = new Dictionary<string, object>();
+
             [MethodImpl(MethodImplOptions.NoInlining)]
             internal static bool TryGetPower(GameObject fireObject, out float power)
             {
                 power = 0f;
                 FireOverhaulComponent? fo = fireObject.GetComponent<FireOverhaulComponent>();
                 if (fo is null || fo.fireSim is null) return false;
-                power = fo.fireSim.totalRadiantPower;
+                power = fo.fireSim.totalUnweightedPower * GetHeatShare(fo.fireSim);
                 return true;
+            }
+
+            internal static float GetHeatShare(FireSimulation sim)
+            {
+
+                if(sim.type == FireOverhaul.Enums.FireType.WoodStove) return HEAT_SHARE_WOOD_STOVE;
+                if(sim.type == FireOverhaul.Enums.FireType.Fireplace) return HEAT_SHARE_FIREPLACE;
+                if(sim.type == FireOverhaul.Enums.FireType.Campfire || sim.type == FireOverhaul.Enums.FireType.FireBarrel || sim.type == FireOverhaul.Enums.FireType.RimGrill) return HEAT_SHARE_CAMPFIRE;
+                if(sim.type == FireOverhaul.Enums.FireType.Forge) return HEAT_SHARE_FORGE;
+
+                return HEAT_SHARE_CAMPFIRE;
+            }
+
+            // Starts tracking a fire in a scene the player is leaving and keeps a copy of its simulation to run while away.
+            [MethodImpl(MethodImplOptions.NoInlining)]
+            internal static bool TryStartTracking(GameObject fireObject, string pdid, out float power)
+            {
+                power = 0f;
+                FireOverhaulComponent? fo = fireObject.GetComponent<FireOverhaulComponent>();
+                if (fo is null || fo.fireSim is null) return false;
+                trackedFires[pdid] = fo.fireSim.Clone();
+                power = fo.fireSim.totalUnweightedPower * GetHeatShare(fo.fireSim);
+                return true;
+            }
+
+
+            [MethodImpl(MethodImplOptions.NoInlining)]
+            internal static void StepTracked(TrackedHeatSource source, float seconds, float ambientTemperature)
+            {
+                if (!trackedFires.TryGetValue(source.PDID, out object? stored) || stored is not FireSimulation fireSim) return;
+
+                fireSim.ambientTemperature = ambientTemperature;
+
+                float timeRemaining = seconds;
+                float stepSize = Mathf.Max(STEP_SIZE, seconds / MAX_STEPS);
+                int i = 0;
+                while (timeRemaining > 0 && i < MAX_STEPS)
+                {
+                    float dt = Mathf.Min(timeRemaining, stepSize);
+                    fireSim.Step(dt);
+                    timeRemaining -= dt;
+                    i++;
+                }
+
+                source.Power = fireSim.totalUnweightedPower * GetHeatShare(fireSim);
+            }
+
+            internal static void StopTracking(string pdid)
+            {
+                trackedFires.Remove(pdid);
+            }
+
+            internal static void Clear()
+            {
+                trackedFires.Clear();
             }
         }
     }

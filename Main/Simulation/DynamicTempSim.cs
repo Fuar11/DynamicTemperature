@@ -46,8 +46,6 @@ namespace DynamicTemperature
             return dataToSave;
         }
 
-        // Adds a heat source's output (W) for this frame. Called every frame by each active source;
-        // the heat goes into the air at the next step. time overrides the frame's game seconds.
         public void Heat(float rawHeat, float time = 0)
         {
             if (Profile is null) return;
@@ -209,9 +207,14 @@ namespace DynamicTemperature
             float numSecondsDelta = tod.GetTODSeconds(Time.deltaTime);
 
             List<TrackedHeatSource> killList = new List<TrackedHeatSource>();
+            bool isFireOverhaulInstalled = DynamicTemperature.fireOverhaulInstalled;
+            float spaceTemperature = GetTemperature();
 
             foreach (TrackedHeatSource source in TrackedHeatSources)
             {
+                if (isFireOverhaulInstalled && source.Type == "FIRE")
+                    DynamicTempManager.FireOverhaulInternal.StepTracked(source, numSecondsDelta, spaceTemperature);
+
                 totalHeatPower += source.Power;
                 if (source.Seconds == float.PositiveInfinity) continue;
 
@@ -219,6 +222,7 @@ namespace DynamicTemperature
                 if (source.Seconds < 0)
                 {
                     DynamicTemperature.dtManager.UnregisterHeater(source.PDID);
+                    if (isFireOverhaulInstalled) DynamicTempManager.FireOverhaulInternal.StopTracking(source.PDID);
                     killList.Add(source);
                 }
             }
@@ -279,6 +283,11 @@ namespace DynamicTemperature
 
         public void RemoveTrackedHeatSources()
         {
+            if (DynamicTemperature.fireOverhaulInstalled)
+            {
+                foreach (TrackedHeatSource source in TrackedHeatSources)
+                    DynamicTempManager.FireOverhaulInternal.StopTracking(source.PDID);
+            }
             TrackedHeatSources.Clear();
         }
 
