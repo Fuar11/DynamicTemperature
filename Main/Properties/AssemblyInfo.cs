@@ -19,3 +19,5 @@ using System.Runtime.InteropServices;
 
 //This tells MelonLoader that the mod is only for The Long Dark.
 [assembly: MelonGame("Hinterland", "TheLongDark")]
+
+[assembly: MelonOptionalDependencies("FireOverhaul")]

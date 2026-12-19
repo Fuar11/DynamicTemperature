@@ -1,4 +1,5 @@
 ﻿using DynamicTemperature.Utilities;
+using FireOverhaul.Component;
 using HarmonyLib;
 using Il2Cpp;
 using Il2CppEasyRoads3Dv3;
@@ -6,6 +7,7 @@ using Il2CppTLD.Gear;
 using Il2CppTLD.Placement;
 using MelonLoader;
 using System.Collections;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 namespace DynamicTemperature
@@ -290,7 +292,7 @@ namespace DynamicTemperature
 
             List<GameObject> parents = GetAllParentObjects(go);
 
-            if(parents.Any(obj => obj.name.ToLowerInvariant().Contains("cave")))
+            if (parents.Any(obj => obj.name.ToLowerInvariant().Contains("cave")))
             {
                 return "SmallCave";
             }
@@ -581,13 +583,10 @@ namespace DynamicTemperature
                 DynamicTempSim? ww = DynamicTemperature.dtManager.GetSpaceAssociatedWithFire(__instance.gameObject);
                 if (ww is null) return;
 
-            
-                float power = HeatSourceValues.FIRE_TEMP_POWER_PER_C * __instance.m_TempIncrease;
+                float power;
+                if (!DynamicTemperature.fireOverhaulInstalled || !FireOverhaulInternal.TryGetPower(__instance.gameObject, out power))
+                    power = HeatSourceValues.FIRE_TEMP_POWER_PER_C * __instance.m_TempIncrease; //vanilla fire
                 ww.Heat(power);
-        
-                //if fire overhaul is installed do x
-
-               
             }
         }
 
@@ -630,6 +629,19 @@ namespace DynamicTemperature
                 if (ww is null) return;
 
                 ww.Heat(1200);
+            }
+        }
+
+        internal static class FireOverhaulInternal
+        {
+            [MethodImpl(MethodImplOptions.NoInlining)]
+            internal static bool TryGetPower(GameObject fireObject, out float power)
+            {
+                power = 0f;
+                FireOverhaulComponent? fo = fireObject.GetComponent<FireOverhaulComponent>();
+                if (fo is null || fo.fireSim is null) return false;
+                power = fo.fireSim.totalRadiantPower;
+                return true;
             }
         }
     }

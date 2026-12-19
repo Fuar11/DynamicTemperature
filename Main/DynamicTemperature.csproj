@@ -191,6 +191,10 @@
 			<HintPath>$(ModsPath)/ModSettings.dll</HintPath>
 		</Reference>
 		
+        <Reference Include="FireOverhaul">
+            <HintPath>$(ModsPath)/FireOverhaul.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
     </ItemGroup>
 
 	<Target Name="PostBuild" AfterTargets="PostBuildEvent">

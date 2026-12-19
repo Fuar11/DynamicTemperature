@@ -21,18 +21,18 @@ namespace DynamicTemperature
         public static readonly string MODS_FOLDER_PATH = Path.Combine(MelonEnvironment.ModsDirectory, "DynamicTemperature");
         public static Dictionary<GameObject, string> fires = new Dictionary<GameObject, string>();
         public static Dictionary<string, string> indoorSpaces = new Dictionary<string, string>(); //no loading screens
-
-        // Spaces whose name contains any of these (case-insensitive) never get a sim: they're too big or too open
-        // to hold warmth, so they just sit at the inside temperature (outdoor, no wind chill).
         public static readonly string[] excludedSpaceKeywords = { "cave", "mine", "tunnel", "LighthouseBIronRoad", "StoneChurch" };
         internal static SaveManager saveManager = new SaveManager();
         internal static Settings settings = new Settings();
 
+        public static bool fireOverhaulInstalled;
         public override void OnInitializeMelon()
 		{
             settings.AddToModSettings("DynamicTemperature");
             LoadIndoorSpaces();
 			MelonLogger.Msg("DynamicTemperature loaded!");
+
+            fireOverhaulInstalled = AppDomain.CurrentDomain.GetAssemblies().Any(a => a.GetName().Name == "FireOverhaul");
         }
 
         public override void OnUpdate()
