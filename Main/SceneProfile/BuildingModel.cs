@@ -200,9 +200,7 @@ namespace DynamicTemperature
                 case FloorType.Raised:
                     // Wood floor over a crawlspace, losing heat to outdoor air through the gap.
                     return new Surface(SceneProfile.WOOD, floorArea, ThermalConstants.RAISED_FLOOR_THICKNESS, ThermalConstants.CRAWLSPACE_R, true);
-
                 default:  // Slab, Underground
-                    // Concrete floor on the ground, losing heat into the soil.
                     return new Surface(SceneProfile.CONCRETE, floorArea, ThermalConstants.SLAB_FLOOR_THICKNESS, ThermalConstants.GROUND_R, false);
             }
         }

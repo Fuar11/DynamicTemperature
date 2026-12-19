@@ -22,8 +22,8 @@ namespace DynamicTemperature
         }
 
         // A surface is split into two layers;
-        //   inner: the side facing the inside of the room, as deep as heat soaks in over ACTIVE_DEPTH_PERIOD. Warms within hours.
-        //   outer: the rest of the wall's thickness, heat conducts out to the outdoor air or ground. Warms and cools over days.
+        //   inner; the side facing the inside of the room, as deep as heat soaks in over ACTIVE_DEPTH_PERIOD. Warms within hours.
+        //   outer; the rest of the wall's thickness, heat conducts out to the outdoor air or ground. Warms and cools over days.
         // Thin surfaces are all inner layer and have no outer layer.
 
         // Thickness of the inner layer, m.
@@ -55,16 +55,12 @@ namespace DynamicTemperature
             return area * GetOuterThickness() * material.GetDensitySI() * material.GetSpecificHeatSI();
         }
 
-        // Watts flowing between the inner and outer layers
-        // Through the material from the middle of one layer to the middle of the other (half the full thickness).
         public float GetInnerToOuterConductance()
         {
             if (!HasOuterLayer()) return 0f;
             return area / (thickness / 2f / material.Conductivity);
         }
 
-        // Watts flowing from the outermost layer to the far side (outdoor air or ground)
-        // From the middle of that layer, through the rest of the material, insulation, ground, snow, etc...
         public float GetOutsideConductance()
         {
             float fromMiddle = HasOuterLayer() ? GetOuterThickness() / 2f : GetInnerThickness() / 2f;
