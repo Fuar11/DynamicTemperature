@@ -29,7 +29,6 @@ namespace DynamicTemperature
 
         // Heat needed to warm 1 m³ of air by 1 °C
         public const float AIR_VOLUMETRIC_HEAT_CAPACITY = 1250f;
-        public const float DEFAULT_AIR_CHANGES_PER_HOUR = 1f;
 
         // Mass (Conductive)
 

@@ -109,7 +109,7 @@ namespace DynamicTemperature
             }
 
             profile.Model = new BuildingModel(profile);
-            MelonLogger.Msg(profile.Model.toString());
+            //MelonLogger.Msg(profile.Model.toString());
             return profile;
         }
 
