@@ -195,6 +195,10 @@
             <HintPath>$(ModsPath)/FireOverhaul.dll</HintPath>
             <Private>false</Private>
         </Reference>
+        <Reference Include="Candlelight">
+            <HintPath>$(ModsPath)/Candlelight.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
     </ItemGroup>
 
 	<Target Name="PostBuild" AfterTargets="PostBuildEvent">

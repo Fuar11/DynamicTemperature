@@ -1,4 +1,5 @@
-﻿using DynamicTemperature.Utilities;
+﻿using Candlelight;
+using DynamicTemperature.Utilities;
 using FireOverhaul.Component;
 using FireOverhaul.Simulation;
 using HarmonyLib;
@@ -191,6 +192,8 @@ namespace DynamicTemperature
                 ww.AddTrackedHeatSource("LAMP", id, HeatSourceValues.LAMP_POWER, (lamp.m_CurrentFuelLiters / lamp.GetModifiedFuelBurnLitersPerHour()) * 3600);
             }
 
+            if (DynamicTemperature.candlelightInstalled) CandlelightInternal.TrackCandlesInSpace(ww);
+
             CurrentSpace = null;
             CurrentWalls = null;
         }
@@ -283,6 +286,8 @@ namespace DynamicTemperature
                     entry.Value.AddTrackedHeatSource("LAMP", GetGearItemId(lamp.m_GearItem), HeatSourceValues.LAMP_POWER, (lamp.m_CurrentFuelLiters / lamp.GetModifiedFuelBurnLitersPerHour()) * 3600);
                 }
             }
+
+            if (DynamicTemperature.candlelightInstalled) CandlelightInternal.TrackRegisteredCandles(this, wallComponents);
 
             CurrentSpace = null;
             CurrentWalls = null;
@@ -720,6 +725,74 @@ namespace DynamicTemperature
             internal static void Clear()
             {
                 trackedFires.Clear();
+            }
+        }
+
+        // Everything that touches Candlelight types
+        // Its methods are patched by hand from ApplyPatches instead of with HarmonyPatch attributes. Harmony reads those
+        // attributes for every class at startup, and naming CandleItem there would throw when Candlelight isn't installed.
+        internal static class CandlelightInternal
+        {
+            [MethodImpl(MethodImplOptions.NoInlining)]
+            internal static void ApplyPatches(HarmonyLib.Harmony harmony)
+            {
+                harmony.Patch(AccessTools.Method(typeof(CandleItem), nameof(CandleItem.turnOn)),
+                    postfix: new HarmonyMethod(typeof(CandlelightInternal), nameof(OnTurnOn)));
+                harmony.Patch(AccessTools.Method(typeof(CandleItem), nameof(CandleItem.turnOff)),
+                    postfix: new HarmonyMethod(typeof(CandlelightInternal), nameof(OnTurnOff)));
+                harmony.Patch(AccessTools.Method(typeof(CandleItem), nameof(CandleItem.Update)),
+                    prefix: new HarmonyMethod(typeof(CandlelightInternal), nameof(OnUpdate)));
+            }
+
+            private static void OnTurnOn(CandleItem __instance)
+            {
+                DynamicTemperature.dtManager.RegisterGearItemHeater(__instance.candleGearItem);
+            }
+
+            private static void OnTurnOff(CandleItem __instance)
+            {
+                DynamicTemperature.dtManager.UnregisterHeater(GetGearItemId(__instance.candleGearItem));
+            }
+
+            private static void OnUpdate(CandleItem __instance)
+            {
+                if (!__instance.isLit) return;
+
+                DynamicTempSim? ww = DynamicTemperature.dtManager.GetSpaceAssociatedWithGearItem(__instance.candleGearItem);
+                if (ww is null) return;
+
+                ww.Heat(HeatSourceValues.CANDLE_POWER);
+            }
+
+            // Lit candles in the indoor space the player is leaving keep heating it until they burn out.
+            [MethodImpl(MethodImplOptions.NoInlining)]
+            internal static void TrackCandlesInSpace(DynamicTempSim ww)
+            {
+                foreach (CandleItem candle in GameObject.FindObjectsOfType<CandleItem>())
+                {
+                    if (candle is null || !candle.isLit) continue;
+                    ww.AddTrackedHeatSource("CANDLE", GetGearItemId(candle.candleGearItem), HeatSourceValues.CANDLE_POWER, GetRemainingSeconds(candle));
+                }
+            }
+
+            // Lit candles registered to tracked spaces of the outdoor scene the player is leaving.
+            [MethodImpl(MethodImplOptions.NoInlining)]
+            internal static void TrackRegisteredCandles(DynamicTempManager manager, List<DynamicTempSim> spaces)
+            {
+                foreach (CandleItem candle in GameObject.FindObjectsOfType<CandleItem>())
+                {
+                    if (candle is null || !candle.isLit) continue;
+                    string id = GetGearItemId(candle.candleGearItem);
+                    if (!manager.RegisteredHeaters.TryGetValue(id, out DynamicTempSim? ww) || !spaces.Contains(ww)) continue;
+                    ww.AddTrackedHeatSource("CANDLE", id, HeatSourceValues.CANDLE_POWER, GetRemainingSeconds(candle));
+                }
+            }
+
+            // Burn time left, in seconds. Infinite candles never run out.
+            private static float GetRemainingSeconds(CandleItem candle)
+            {
+                if (Candlelight_Main.isEndless) return float.PositiveInfinity;
+                return (Candlelight_Main.currentBurntimeSetting - candle.burnTime) * 3600f;
             }
         }
     }

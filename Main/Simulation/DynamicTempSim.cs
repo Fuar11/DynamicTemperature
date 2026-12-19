@@ -170,7 +170,6 @@ namespace DynamicTemperature
 
         // Extra W/°C from air to outdoor air through open windows/doors, on top of the closed building's drafts and windows.
         // An open window lets air through instead of conducting through glass, so the glass it no longer covers is taken off
-        // (never more glass than the building has).
         private double GetOpeningConductance(BuildingModel model)
         {
             float openArea = GetOpenArea();

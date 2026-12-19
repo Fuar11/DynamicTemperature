@@ -9,5 +9,6 @@
         public static float LAMP_POWER = 1500;
         public static float PLAYER_POWER = 100;
         public static float MATCH_POWER = 60;
+        public static float CANDLE_POWER = 90;  // Candlelight candles
     }
 }

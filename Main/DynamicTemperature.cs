@@ -26,6 +26,7 @@ namespace DynamicTemperature
         internal static Settings settings = new Settings();
 
         public static bool fireOverhaulInstalled;
+        public static bool candlelightInstalled;
         public override void OnInitializeMelon()
 		{
             settings.AddToModSettings("DynamicTemperature");
@@ -33,6 +34,10 @@ namespace DynamicTemperature
 			MelonLogger.Msg("DynamicTemperature loaded!");
 
             fireOverhaulInstalled = AppDomain.CurrentDomain.GetAssemblies().Any(a => a.GetName().Name == "FireOverhaul");
+            candlelightInstalled = AppDomain.CurrentDomain.GetAssemblies().Any(a => a.GetName().Name == "Candlelight");
+
+            // Candlelight's methods are patched by hand: [HarmonyPatch] attributes naming its types would fail to load without it.
+            if (candlelightInstalled) DynamicTempManager.CandlelightInternal.ApplyPatches(HarmonyInstance);
         }
 
         public override void OnUpdate()
